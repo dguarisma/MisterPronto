@@ -44,7 +44,7 @@
 
   <link rel="preload" as="image" href="assets/img/ilustraciones/hero-climatizacion.svg">
   <!-- Si cambia el CSS o el JS, suba el número ?v= para que los visitantes vean la versión nueva -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=2">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
 
   <!-- Datos estructurados (Google) -->
   <script type="application/ld+json">
@@ -128,75 +128,116 @@
       <span id="promo-strip-text">Promociones del mes en aires acondicionados y materiales</span>
       <span class="promo-strip__go">Ver ofertas →</span>
     </a>
-    <div class="topbar">
-      <div class="container topbar__inner">
-        <span class="topbar__item">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-          Local 13, Green Plaza, Costa Verde, La Chorrera
-        </span>
-        <!-- EDITAR: teléfono visible -->
-        <a class="topbar__item" href="tel:+50760000000">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>
-          +507 6000-0000
-        </a>
-      </div>
-    </div>
     <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Mr. Pronto, S.A. – Inicio">
+      <a class="brand" href="#inicio" aria-label="Mr. Pronto, S.A. – Inicio">
         <picture>
-          <source srcset="assets/img/logo-mrpronto.webp" type="image/webp">
-          <img src="assets/img/logo-mrpronto.png" alt="Mr. Pronto, S.A. – Vapor, Aire Acondicionado y Ventilación" width="520" height="192">
+          <source srcset="assets/img/logo-icon.webp" type="image/webp">
+          <img class="brand__icon" src="assets/img/logo-icon.png" alt="" width="191" height="200">
         </picture>
+        <span class="brand__text">
+          <span class="brand__name">Mr. Pronto, S.A.</span>
+          <span class="brand__lines">Aire Acondicionado <i>•</i> Ventilación <i>•</i> Refrigeración</span>
+          <span class="brand__slogan">Especialistas en Clima y Vapor Industrial</span>
+        </span>
       </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="menu" aria-label="Principal">
-        <ul>
-          <li><a href="#ofertas" class="nav__hot">Ofertas</a></li>
-          <li><a href="#equipos">Equipos</a></li>
-          <li><a href="#materiales">Materiales</a></li>
-          <li><a href="#caribe">Caribe</a></li>
-          <li><a href="#calculadora">Calculadora BTU</a></li>
-          <li><a href="#contacto">Contacto</a></li>
+
+      <div class="header-right">
+        <!-- EDITAR: teléfono, correo y dominio visibles -->
+        <ul class="contact-bar">
+          <li><a href="tel:+50760000000"><span class="contact-bar__ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg></span>+507 6000-0000</a></li>
+          <li><a href="mailto:info@mrpronto.com.pa"><span class="contact-bar__ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.3Zm.9-.4L12 11.7 19.1 7Z"/></svg></span>info@mrpronto.com.pa</a></li>
+          <li><a href="https://www.mrpronto.com.pa/"><span class="contact-bar__ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.8a15.7 15.7 0 0 0-1.3-3.7A8 8 0 0 1 18.9 8ZM12 4a13.9 13.9 0 0 1 1.9 4h-3.8A13.9 13.9 0 0 1 12 4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.2a16.5 16.5 0 0 0 0 4Zm.8 2h2.8a15.7 15.7 0 0 0 1.3 3.7A8 8 0 0 1 5.1 16Zm2.8-8H5.1a8 8 0 0 1 4.1-3.7A15.7 15.7 0 0 0 7.9 8ZM12 20a13.9 13.9 0 0 1-1.9-4h3.8A13.9 13.9 0 0 1 12 20Zm2.3-6H9.7a14.6 14.6 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4Zm.5 5.7a15.7 15.7 0 0 0 1.3-3.7h2.8a8 8 0 0 1-4.1 3.7Zm1.7-5.7a16.5 16.5 0 0 0 0-4h3.2a8.2 8.2 0 0 1 0 4Z"/></svg></span>www.mrpronto.com.pa</a></li>
         </ul>
-        <a class="btn btn--wa js-wa" data-msg="Hola Mr. Pronto, quiero una cotización." href="#contacto">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> Cotizar
-        </a>
-      </nav>
-      <button class="cart-btn" type="button" aria-controls="cart" aria-label="Mi cotización, 0 productos">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1Zm1 2v2h4V4ZM7 10v2h2v-2Zm4 0v2h6v-2Zm-4 4v2h2v-2Zm4 0v2h6v-2Z"/></svg>
-        <span class="cart-btn__label">Mi cotización</span>
-        <span class="cart-btn__count" aria-hidden="true">0</span>
-      </button>
+
+        <div class="header-actions">
+          <nav class="nav" id="menu" aria-label="Principal">
+            <ul>
+              <li><a href="#inicio" class="is-active">Inicio</a></li>
+              <li><a href="#nosotros">Nosotros</a></li>
+              <li class="has-sub">
+                <button class="nav__sub-toggle" type="button" aria-expanded="false">Productos <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <ul class="nav__sub">
+                  <li><a href="#ofertas" class="nav__hot">Promociones del mes</a></li>
+                  <li><a href="#equipos">Aires acondicionados</a></li>
+                  <li><a href="#materiales">Materiales y accesorios</a></li>
+                </ul>
+              </li>
+              <li class="has-sub">
+                <button class="nav__sub-toggle" type="button" aria-expanded="false">Servicios <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <ul class="nav__sub">
+                  <li><a href="#calculadora">Calculadora BTU</a></li>
+                  <li><a href="#caribe">Exportación al Caribe</a></li>
+                  <li><a href="#preguntas">Preguntas frecuentes</a></li>
+                </ul>
+              </li>
+              <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <a class="btn btn--wa js-wa nav__cta" data-msg="Hola Mr. Pronto, quiero una cotización." href="#contacto">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> Cotizar por WhatsApp
+            </a>
+          </nav>
+          <button class="cart-btn" type="button" aria-controls="cart" aria-label="Mi cotización, 0 productos">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1Zm1 2v2h4V4ZM7 10v2h2v-2Zm4 0v2h6v-2Zm-4 4v2h2v-2Zm4 0v2h6v-2Z"/></svg>
+            <span class="cart-btn__label">Mi cotización</span>
+            <span class="cart-btn__count" aria-hidden="true">0</span>
+          </button>
+          <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="contenido">
 
     <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="container hero__grid">
-        <div class="hero__text reveal">
-          <p class="eyebrow">Residencial · Comercial · Industrial</p>
-          <h1>Aires acondicionados y materiales de refrigeración <span>en La Chorrera</span></h1>
-          <p class="lead">Equipos <strong>LG</strong>, <strong>Hisense</strong> y <strong>Royal</strong> con todo lo necesario para instalarlos: tubería de cobre, aislantes, ductería, refrigerantes y herramientas. Un solo lugar, asesoría técnica y despacho rápido.</p>
+    <!-- Para usar una foto real de fondo: guárdela como assets/img/hero.jpg
+         y cambie la variable --hero-photo en styles.css (sección Hero) -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true">
+        <img class="hero__art" src="assets/img/ilustraciones/hero-climatizacion.svg" alt="" width="620" height="460" fetchpriority="high">
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="hero__kicker">Soluciones Integrales en</p>
+          <h1>Aire acondicionado <span>y refrigeración</span><span class="sr-only"> en La Chorrera, Panamá</span></h1>
+          <p class="hero__ribbon">Residencial <i>•</i> Comercial <i>•</i> Industrial</p>
+          <p class="hero__lead">Diseño, suministro, instalación, mantenimiento<br> y servicio técnico especializado.</p>
           <div class="hero__cta">
             <a class="btn btn--primary btn--lg js-wa" data-msg="Hola Mr. Pronto, quiero cotizar un aire acondicionado." href="#contacto">
               <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> Cotizar por WhatsApp
             </a>
-            <a class="btn btn--ghost btn--lg" href="#equipos">Ver portafolio</a>
+            <a class="btn btn--ghost btn--lg" href="#equipos">Ver productos</a>
           </div>
-          <ul class="hero__stats">
-            <li><strong>7</strong><span>líneas de equipos</span></li>
-            <li><strong>3</strong><span>marcas líderes</span></li>
-            <li><strong>+8</strong><span>familias de materiales</span></li>
-          </ul>
         </div>
-        <div class="hero__art reveal">
-          <img src="assets/img/ilustraciones/hero-climatizacion.svg" alt="Ilustración de edificio climatizado con aire acondicionado y equipos en la azotea" width="620" height="460" fetchpriority="high">
-        </div>
+
+        <ul class="services" aria-label="Nuestros servicios">
+          <li><a class="service" href="#equipos">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="15" rx="3"/><path d="M10 19h28M20 14h8"/><path d="M15 30c-2 2 2 3 0 6M24 30c-2 2 2 3 0 6M33 30c-2 2 2 3 0 6"/></svg>
+            <span>Aires <br>Acondicionados</span></a></li>
+          <li><a class="service" href="#equipos">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="3.5"/><path d="M24 20.5c-1-5 1-10 5-11 3 3 0 8-5 11ZM27.3 25.5c4.8-1.7 10 .1 11 4.1-3 2.8-8.2.2-11-4.1ZM20.7 25.5c-3.8 3.4-9.3 4-11.7.6 1.6-3.8 7.4-3.4 11.7-.6Z"/></svg>
+            <span>Ventilación</span></a></li>
+          <li><a class="service" href="#equipos">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20M19 7l5 5 5-5M19 41l5-5 5 5M7.4 20.6l6.8-1.8-1.8-6.8M40.6 27.4l-6.8 1.8 1.8 6.8M12.4 36l1.8-6.8-6.8-1.8M35.6 12l-1.8 6.8 6.8 1.8"/></svg>
+            <span>Refrigeración</span></a></li>
+          <li><a class="service" href="#materiales">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M14 10h22a6 6 0 0 1 0 12H12a5 5 0 0 0 0 10h24a5 5 0 0 1 0 10H8"/><path d="M14 16h22M12 26h24M12 38h24"/></svg>
+            <span>Materiales <br>y Accesorios</span></a></li>
+          <li><a class="service js-wa" data-msg="Hola Mr. Pronto, necesito una instalación de aire acondicionado." href="#contacto">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M30 6a9 9 0 0 0-8.4 12.2L6.5 33.3a4 4 0 0 0 5.7 5.7l15.1-15.1A9 9 0 0 0 39.5 15l-5.2 5.2-5.6-1.5-1.5-5.6L32.4 8A9 9 0 0 0 30 6Z"/><path d="m8 8 4 1 12 12-3 3L9 12Z"/><path d="m30 30 9 9a3 3 0 0 1-4.2 4.2l-9-9"/></svg>
+            <span>Instalación</span></a></li>
+          <li><a class="service js-wa" data-msg="Hola Mr. Pronto, quiero agendar un mantenimiento preventivo." href="#contacto">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M20.5 4h7l1.2 5.3 3.4 1.4 4.6-2.9 5 5-2.9 4.6 1.4 3.4 5.3 1.2v7l-5.3 1.2-1.4 3.4 2.9 4.6-5 5-4.6-2.9-3.4 1.4-1.2 5.3h-7l-1.2-5.3-3.4-1.4-4.6 2.9-5-5 2.9-4.6-1.4-3.4L4 27.5v-7l5.3-1.2 1.4-3.4-2.9-4.6 5-5 4.6 2.9 3.4-1.4Z"/><circle cx="24" cy="24" r="8"/><path d="m20.5 24 2.5 2.5 4.5-5"/></svg>
+            <span>Mantenimiento <br>Preventivo</span></a></li>
+          <li><a class="service js-wa" data-msg="Hola Mr. Pronto, necesito un diagnóstico / reparación de mi equipo." href="#contacto">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M9 28v-4a15 15 0 0 1 30 0v4"/><rect x="5" y="26" width="8" height="12" rx="3"/><rect x="35" y="26" width="8" height="12" rx="3"/><path d="M39 38c0 4-4 6-10 6h-3"/></svg>
+            <span>Diagnóstico <br>y Reparación</span></a></li>
+        </ul>
+      </div>
+      <div class="hero__wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#f7931e" d="M0 70C240 20 480 110 760 80s460-80 680-50v90H0Z"/><path fill="#0b2f6b" d="M0 95C260 55 520 120 800 100s440-60 640-40v60H0Z"/><path fill="#ffffff" d="M0 112c280-28 560 8 840-2s420-30 600-22v32H0Z"/></svg>
       </div>
     </section>
 
@@ -528,7 +569,7 @@
           <ul class="contact__list">
             <li>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-              <address>Local 13, Green Plaza<br>Costa Verde, La Chorrera<br>Panamá Oeste</address>
+              <address>Local 13, Green Plaza <br>Costa Verde, La Chorrera <br>Panamá Oeste</address>
             </li>
             <li>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>
@@ -629,7 +670,7 @@
       </nav>
       <div>
         <p class="footer__title">Visítenos</p>
-        <p>Local 13, Green Plaza<br>Costa Verde, La Chorrera<br>Panamá Oeste</p>
+        <p>Local 13, Green Plaza <br>Costa Verde, La Chorrera <br>Panamá Oeste</p>
         <p><a href="tel:+50760000000">+507 6000-0000</a></p>
       </div>
     </div>
@@ -668,6 +709,6 @@
   </svg>
 
   <script src="assets/js/promociones.js?v=2" defer></script>
-  <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>

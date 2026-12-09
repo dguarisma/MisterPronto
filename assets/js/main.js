@@ -213,16 +213,51 @@ const CONFIG = {
   toggle.addEventListener('click', () =>
     setMenu(toggle.getAttribute('aria-expanded') !== 'true')
   );
-  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  const subToggles = [...nav.querySelectorAll('.nav__sub-toggle')];
+  const closeSubs = (except) => subToggles.forEach((b) => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+  subToggles.forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    closeSubs(b);
+    b.setAttribute('aria-expanded', String(open));
+  }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.has-sub')) closeSubs(); });
+  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { setMenu(false); closeSubs(); a.blur(); }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); closeSubs(); } });
 
-  /* Sombra del encabezado al hacer scroll */
-  const header = document.querySelector('.site-header');
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+  /* Encabezado compacto al hacer scroll + menú activo según la sección visible */
+  const header = headerEl;
+  const links = [...nav.querySelectorAll('ul a')];
+  const targets = links
+    .map((l) => ({ link: l, sec: document.querySelector(l.getAttribute('href')) }))
+    .filter((t) => t.sec)
+    .sort((a, b) => (a.sec.compareDocumentPosition(b.sec) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  let compact = false;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = window.scrollY;
+    // Histéresis: se compacta pasados 120px y vuelve arriba de 20px (evita parpadeo)
+    const next = compact ? y > 20 : y > 120;
+    if (next !== compact) {
+      compact = next;
+      header.classList.toggle('is-scrolled', compact);
+      syncHeader();
+    }
+    // Sección activa: la última cuyo borde superior pasó la línea del 35% de la pantalla
+    const line = header.getBoundingClientRect().height + window.innerHeight * 0.35;
+    const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 4;
+    let current = null;
+    targets.forEach((t) => { if (t.sec.getBoundingClientRect().top <= line) current = t; });
+    if (atBottom) current = targets.reduce((a, b) => (b.sec.offsetTop > a.sec.offsetTop ? b : a));
+    links.forEach((l) => l.classList.toggle('is-active', !!current && l === current.link));
+    subToggles.forEach((b) => b.classList.toggle('is-active', !!b.parentElement.querySelector('.nav__sub a.is-active')));
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('resize', onScroll);
+  update();
 
-  /* Animaciones de aparición + menú activo */
+  /* Animaciones de aparición */
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
@@ -230,15 +265,6 @@ const CONFIG = {
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-    const links = [...document.querySelectorAll('.nav ul a')];
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === `#${en.target.id}`));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach((l) => { const s = document.querySelector(l.getAttribute('href')); if (s) spy.observe(s); });
   } else {
     document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
   }
