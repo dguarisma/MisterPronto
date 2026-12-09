@@ -43,7 +43,7 @@ const CONFIG = {
             <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> ${esc(b.boton || 'Cotizar')}
           </a>
         </div>
-        <div class="slide__art"><img src="${IMG}${esc(b.imagen)}" alt="" width="380" height="285" ${i ? 'loading="lazy"' : ''}></div>
+        <div class="slide__art"><img src="${IMG}${esc(b.imagen)}" alt="${esc(b.alt || b.titulo)}" width="380" height="285" ${i ? 'loading="lazy"' : ''}></div>
       </article>`).join('');
     dots.innerHTML = banners.map((_, i) =>
       `<button type="button" aria-label="Ver promoción ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('');
@@ -93,7 +93,7 @@ const CONFIG = {
       return `
         <article class="offer">
           ${o.etiqueta ? `<span class="offer__badge">${esc(o.etiqueta)}</span>` : ''}
-          <div class="offer__img"><img src="${IMG}${esc(o.imagen)}" alt="${esc(o.nombre)}" width="240" height="180" loading="lazy"></div>
+          <div class="offer__img"><img src="${IMG}${esc(o.imagen)}" alt="${esc(o.alt || o.nombre)}" width="240" height="180" loading="lazy"></div>
           <span class="offer__brand">${esc(o.marca)}</span>
           <h3>${esc(o.nombre)}</h3>
           <p class="offer__desc">${esc(o.descripcion)}</p>

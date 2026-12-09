@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.mrpronto.com.pa/sitemap.xml
+Sitemap: https://dguarisma.github.io/MisterPronto/sitemap.xml

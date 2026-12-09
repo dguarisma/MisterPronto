@@ -8,6 +8,8 @@
    • stock: 'pocas' | 'disponible' | 'agotado'
    • imagen: archivo dentro de assets/img/ilustraciones/
      (o una foto propia en assets/img/)
+   • alt: descripción de la imagen para Google y lectores de
+     pantalla (qué se ve en ella, en una frase corta)
    • color del banner: 'navy' | 'naranja' | 'azul'
    IMPORTANTE: el contenido actual es de EJEMPLO. Confirme
    precios y condiciones antes de publicar.
@@ -27,6 +29,7 @@ window.PROMOCIONES = {
       boton: 'Quiero esta promo',
       mensaje: 'Hola Mr. Pronto, me interesa la promoción de Mini Split Inverter de este mes.',
       imagen: 'mini-split.svg',
+      alt: 'Aire acondicionado Mini Split Inverter con unidad interior y condensadora',
       color: 'navy',
     },
     {
@@ -36,6 +39,7 @@ window.PROMOCIONES = {
       boton: 'Cotizar combo',
       mensaje: 'Hola Mr. Pronto, quiero cotizar el combo instalador (cobre + aislante + soportería + refrigerante).',
       imagen: 'tuberia-cobre.svg',
+      alt: 'Rollo de tubería de cobre para instalación de aire acondicionado',
       color: 'naranja',
     },
     {
@@ -45,6 +49,7 @@ window.PROMOCIONES = {
       boton: 'Cotizar envío',
       mensaje: 'Hola Mr. Pronto, quiero cotizar equipos/materiales con envío al Caribe. Isla/país:',
       imagen: 'caribe.svg',
+      alt: 'Ruta de envío marítimo y aéreo desde Panamá hacia las islas del Caribe',
       color: 'azul',
     },
   ],
