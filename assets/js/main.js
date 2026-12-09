@@ -16,6 +16,96 @@ const CONFIG = {
 
   const openWa = (msg) => window.open(waLink(msg), '_blank', 'noopener');
 
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = (n) => `$${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const IMG = 'assets/img/ilustraciones/';
+
+  /* ---------- Promociones del mes (assets/js/promociones.js) ---------- */
+  const P = window.PROMOCIONES;
+  const promoSection = document.getElementById('ofertas');
+  if (!P) {
+    if (promoSection) promoSection.hidden = true;
+  } else {
+    if (P.franja) document.getElementById('promo-strip-text').textContent = P.franja;
+    document.getElementById('promo-vigencia').textContent = P.vigencia || '';
+
+    const track = document.getElementById('promo-track');
+    const dots = document.getElementById('promo-dots');
+    const banners = P.banners || [];
+    track.innerHTML = banners.map((b, i) => `
+      <article class="slide slide--${esc(b.color || 'navy')}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${banners.length}">
+        <div class="slide__text">
+          ${b.etiqueta ? `<span class="slide__tag">${esc(b.etiqueta)}</span>` : ''}
+          <h3>${esc(b.titulo)}</h3>
+          <p>${esc(b.texto)}</p>
+          <a class="btn btn--lg js-wa" data-msg="${esc(b.mensaje || b.titulo)}" href="#contacto">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> ${esc(b.boton || 'Cotizar')}
+          </a>
+        </div>
+        <div class="slide__art"><img src="${IMG}${esc(b.imagen)}" alt="" width="380" height="285" ${i ? 'loading="lazy"' : ''}></div>
+      </article>`).join('');
+    dots.innerHTML = banners.map((_, i) =>
+      `<button type="button" aria-label="Ver promoción ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('');
+
+    let current = 0;
+    const go = (i) => {
+      current = (i + banners.length) % banners.length;
+      track.scrollTo({ left: track.clientWidth * current });
+    };
+    track.addEventListener('scroll', () => {
+      current = Math.round(track.scrollLeft / track.clientWidth);
+      [...dots.children].forEach((d, k) =>
+        k === current ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+    }, { passive: true });
+    dots.addEventListener('click', (e) => {
+      const i = [...dots.children].indexOf(e.target);
+      if (i >= 0) { go(i); restart(); }
+    });
+    document.querySelector('.carousel__arrow--prev').addEventListener('click', () => { go(current - 1); restart(); });
+    document.querySelector('.carousel__arrow--next').addEventListener('click', () => { go(current + 1); restart(); });
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { go(current + 1); restart(); }
+      if (e.key === 'ArrowLeft') { go(current - 1); restart(); }
+    });
+
+    // Avance automático (se pausa al pasar el mouse o tocar)
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = null;
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { if (!reduce && banners.length > 1 && !timer) timer = setInterval(() => go(current + 1), 6000); };
+    const restart = () => { stop(); start(); };
+    const carousel = document.querySelector('.carousel');
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', start);
+    carousel.addEventListener('touchstart', stop, { passive: true });
+    start();
+
+    const STOCK = { pocas: '¡Pocas unidades!', disponible: 'Disponible', agotado: 'Agotado' };
+    document.getElementById('promo-offers').innerHTML = (P.ofertas || []).map((o) => {
+      const label = o.marca && o.marca !== 'Materiales' ? `${o.nombre} (${o.marca})` : o.nombre;
+      const price = o.precio != null
+        ? `<span class="offer__now">${money(o.precio)}</span>${o.precioAntes != null ? `<span class="offer__was">${money(o.precioAntes)}</span>` : ''}`
+        : '<span class="offer__ask">Precio especial · consúltenos</span>';
+      const sold = o.stock === 'agotado';
+      return `
+        <article class="offer">
+          ${o.etiqueta ? `<span class="offer__badge">${esc(o.etiqueta)}</span>` : ''}
+          <div class="offer__img"><img src="${IMG}${esc(o.imagen)}" alt="${esc(o.nombre)}" width="240" height="180" loading="lazy"></div>
+          <span class="offer__brand">${esc(o.marca)}</span>
+          <h3>${esc(o.nombre)}</h3>
+          <p class="offer__desc">${esc(o.descripcion)}</p>
+          <div class="offer__price">${price}</div>
+          <span class="offer__stock offer__stock--${esc(o.stock || 'disponible')}">${STOCK[o.stock] || STOCK.disponible}</span>
+          <button class="btn btn--primary js-quote" type="button" data-product="${esc(label)}"${sold ? ' disabled' : ''}>
+            ${sold ? 'Agotado' : '+ Agregar a cotización'}
+          </button>
+        </article>`;
+    }).join('');
+  }
+
   /* Enlaces de WhatsApp (data-msg) */
   document.querySelectorAll('.js-wa').forEach((el) => {
     el.href = waLink(el.dataset.msg || 'Hola Mr. Pronto, quiero información.');
@@ -23,12 +113,94 @@ const CONFIG = {
     el.rel = 'noopener';
   });
 
-  /* Botones "Cotizar este equipo" */
-  document.querySelectorAll('.js-quote').forEach((btn) => {
-    btn.addEventListener('click', () =>
-      openWa(`Hola Mr. Pronto, quiero cotizar: ${btn.dataset.product}.`)
-    );
+  /* ---------- Mi cotización (carrito que se envía por WhatsApp) ---------- */
+  const KEY = 'mrpronto-cotizacion';
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { items = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) { /* sin almacenamiento */ } };
+
+  const cart = document.getElementById('cart');
+  const backdrop = document.querySelector('.cart-backdrop');
+  const cartBtn = document.querySelector('.cart-btn');
+  const list = document.getElementById('cart-list');
+  const toastEl = document.getElementById('toast');
+  let toastTimer;
+
+  const toast = (msg) => {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
+  };
+
+  const render = () => {
+    const count = items.reduce((n, it) => n + it.qty, 0);
+    cartBtn.querySelector('.cart-btn__count').textContent = count;
+    cartBtn.setAttribute('aria-label', `Mi cotización, ${count} producto${count === 1 ? '' : 's'}`);
+    document.getElementById('cart-empty').hidden = items.length > 0;
+    document.getElementById('cart-send').disabled = !items.length;
+    list.innerHTML = items.map((it, i) => `
+      <li class="cart__item">
+        <span class="cart__name">${esc(it.name)}</span>
+        <span class="qty">
+          <button type="button" data-act="dec" data-i="${i}" aria-label="Quitar uno">−</button>
+          <span>${it.qty}</span>
+          <button type="button" data-act="inc" data-i="${i}" aria-label="Agregar uno">+</button>
+        </span>
+        <button class="cart__remove" type="button" data-act="del" data-i="${i}" aria-label="Eliminar ${esc(it.name)}">×</button>
+      </li>`).join('');
+  };
+
+  const openCart = (open) => {
+    cart.classList.toggle('is-open', open);
+    cart.setAttribute('aria-hidden', String(!open));
+    backdrop.hidden = !open;
+    document.body.classList.toggle('no-scroll', open);
+    if (open) cart.querySelector('.cart__close').focus();
+  };
+
+  const add = (name) => {
+    const found = items.find((it) => it.name === name);
+    if (found) found.qty += 1; else items.push({ name, qty: 1 });
+    save(); render();
+    cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump');
+    toast(`✓ ${name} agregado a su cotización`);
+  };
+
+  document.addEventListener('click', (e) => {
+    const q = e.target.closest('.js-quote');
+    if (q && !q.disabled) add(q.dataset.product);
   });
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const i = Number(b.dataset.i);
+    if (b.dataset.act === 'inc') items[i].qty += 1;
+    if (b.dataset.act === 'dec') items[i].qty = Math.max(1, items[i].qty - 1);
+    if (b.dataset.act === 'del') items.splice(i, 1);
+    save(); render();
+  });
+  cartBtn.addEventListener('click', () => openCart(true));
+  cart.querySelector('.cart__close').addEventListener('click', () => openCart(false));
+  backdrop.addEventListener('click', () => openCart(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openCart(false); });
+  document.getElementById('cart-clear').addEventListener('click', () => { items = []; save(); render(); });
+  document.getElementById('cart-send').addEventListener('click', () => {
+    if (!items.length) return;
+    const lines = items.map((it) => `• ${it.qty} x ${it.name}`);
+    openWa(`Hola Mr. Pronto, quiero cotizar:\n${lines.join('\n')}\n\nNombre:\nUbicación (ciudad / país):`);
+  });
+  render();
+
+  /* Altura real del encabezado (menú móvil y anclas) */
+  const headerEl = document.querySelector('.site-header');
+  const syncHeader = () => {
+    const h = headerEl.getBoundingClientRect().height;
+    document.documentElement.style.setProperty('--nav-top', `${h}px`);
+    document.documentElement.style.setProperty('--scroll-pad', `${h + 12}px`);
+  };
+  window.addEventListener('resize', syncHeader);
+  syncHeader();
 
   /* Menú móvil */
   const toggle = document.querySelector('.nav-toggle');

@@ -25,6 +25,21 @@ Use "Buscar y reemplazar en todos los archivos" de su editor (por ejemplo VS Cod
 
 También revise el **horario** en `index.html` (busque `EDITAR: horario`) y en el bloque `openingHoursSpecification`.
 
+## Promociones del mes (cada mes)
+
+Todo se cambia en **un solo archivo**: `assets/js/promociones.js`.
+
+- `franja`: texto de la barra naranja de arriba.
+- `vigencia`: fecha y condiciones de la promoción.
+- `banners`: las diapositivas grandes del carrusel (título, texto, botón, imagen y color).
+- `ofertas`: las tarjetas de productos. Ponga `precio: 499` y `precioAntes: 599` para mostrar el precio tachado, o `null` para mostrar "Precio especial · consúltenos". En `stock` use `'pocas'`, `'disponible'` o `'agotado'`.
+
+Después de editar, suba el número `?v=` de `promociones.js` en `index.html` (por ejemplo `?v=3`) para que los visitantes vean el cambio.
+
+## Mi cotización (carrito)
+
+Los botones "Agregar" de equipos, materiales y ofertas llenan una lista. El cliente la envía por WhatsApp con un clic y le llega el pedido con las cantidades. No hay pagos en línea.
+
 ## Tareas comunes
 
 - **Agregar un equipo:** en `index.html`, copie un bloque `<article class="card reveal">…</article>` de la sección `#equipos` y cambie imagen, título, texto y `data-product`.

@@ -7,8 +7,8 @@
 
   <!-- ============ SEO BÁSICO ============ -->
   <title>Mr. Pronto, S.A. | Aires Acondicionados y Materiales de Refrigeración en La Chorrera, Panamá</title>
-  <meta name="description" content="Venta de aires acondicionados LG, Hisense y Royal: Mini Split Inverter, Multi Split, VRF, Rooftop, Chillers y Fan Coils. Tubería de cobre, aislantes, ductería, refrigerantes y más. Green Plaza, Costa Verde, La Chorrera.">
-  <meta name="keywords" content="aire acondicionado La Chorrera, mini split Panamá, materiales de refrigeración, tubería de cobre, refrigerante R-410A, R-32, VRF, chiller, fan coil, LG, Hisense, Royal, Costa Verde">
+  <meta name="description" content="Venta de aires acondicionados LG, Hisense y Royal: Mini Split Inverter, Multi Split, VRF, Rooftop, Chillers y Fan Coils. Materiales de refrigeración, promociones del mes y envíos al Caribe. Green Plaza, Costa Verde, La Chorrera.">
+  <meta name="keywords" content="aire acondicionado La Chorrera, mini split Panamá, materiales de refrigeración, tubería de cobre, refrigerante R-410A, R-32, VRF, chiller, fan coil, LG, Hisense, Royal, Costa Verde, exportación Caribe, HVAC Caribbean">
   <meta name="author" content="Mr. Pronto, S.A.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <!-- EDITAR: cambie el dominio cuando tenga el definitivo (aquí, en og:url, sitemap.xml y robots.txt) -->
@@ -44,7 +44,7 @@
 
   <link rel="preload" as="image" href="assets/img/ilustraciones/hero-climatizacion.svg">
   <!-- Si cambia el CSS o el JS, suba el número ?v= para que los visitantes vean la versión nueva -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
 
   <!-- Datos estructurados (Google) -->
   <script type="application/ld+json">
@@ -67,7 +67,7 @@
       "addressRegion": "Panamá Oeste",
       "addressCountry": "PA"
     },
-    "areaServed": ["La Chorrera", "Panamá Oeste", "Panamá"],
+    "areaServed": ["La Chorrera", "Panamá Oeste", "Panamá", "Caribe"],
     "brand": [
       {"@type": "Brand", "name": "LG Electronics"},
       {"@type": "Brand", "name": "Hisense"},
@@ -112,7 +112,7 @@
       {"@type": "Question", "name": "¿Qué marcas de aire acondicionado venden?", "acceptedAnswer": {"@type": "Answer", "text": "Trabajamos con LG Electronics, Hisense y Royal, en equipos residenciales, comerciales e industriales."}},
       {"@type": "Question", "name": "¿Venden materiales para instalar aire acondicionado?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Tubería de cobre ASTM B280, aislantes, ductería, rejillas y difusores, soportería, válvulas, refrigerantes, consumibles y herramientas."}},
       {"@type": "Question", "name": "¿Dónde están ubicados?", "acceptedAnswer": {"@type": "Answer", "text": "Local 13, Green Plaza, Costa Verde, La Chorrera, Panamá Oeste."}},
-      {"@type": "Question", "name": "¿Hacen despachos fuera de La Chorrera?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, realizamos despacho local y coordinamos envíos nacionales e internacionales. Consúltenos por WhatsApp."}},
+      {"@type": "Question", "name": "¿Hacen despachos fuera de La Chorrera?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Realizamos despacho local, enviamos a todo Panamá y exportamos a las islas del Caribe. Consúltenos por WhatsApp."}},
       {"@type": "Question", "name": "¿Cómo sé cuántos BTU necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Use nuestra calculadora de BTU como referencia y nuestro equipo de asesoría técnica le confirma la capacidad correcta sin costo."}}
     ]
   }
@@ -123,6 +123,11 @@
 
   <!-- ============ ENCABEZADO ============ -->
   <header class="site-header" id="top">
+    <a class="promo-strip" href="#ofertas">
+      <span class="promo-strip__fire" aria-hidden="true">%</span>
+      <span id="promo-strip-text">Promociones del mes en aires acondicionados y materiales</span>
+      <span class="promo-strip__go">Ver ofertas →</span>
+    </a>
     <div class="topbar">
       <div class="container topbar__inner">
         <span class="topbar__item">
@@ -148,17 +153,22 @@
       </button>
       <nav class="nav" id="menu" aria-label="Principal">
         <ul>
+          <li><a href="#ofertas" class="nav__hot">Ofertas</a></li>
           <li><a href="#equipos">Equipos</a></li>
           <li><a href="#materiales">Materiales</a></li>
-          <li><a href="#marcas">Marcas</a></li>
+          <li><a href="#caribe">Caribe</a></li>
           <li><a href="#calculadora">Calculadora BTU</a></li>
-          <li><a href="#nosotros">Nosotros</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
         <a class="btn btn--wa js-wa" data-msg="Hola Mr. Pronto, quiero una cotización." href="#contacto">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> Cotizar
         </a>
       </nav>
+      <button class="cart-btn" type="button" aria-controls="cart" aria-label="Mi cotización, 0 productos">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1Zm1 2v2h4V4ZM7 10v2h2v-2Zm4 0v2h6v-2Zm-4 4v2h2v-2Zm4 0v2h6v-2Z"/></svg>
+        <span class="cart-btn__label">Mi cotización</span>
+        <span class="cart-btn__count" aria-hidden="true">0</span>
+      </button>
     </div>
   </header>
 
@@ -187,6 +197,30 @@
         <div class="hero__art reveal">
           <img src="assets/img/ilustraciones/hero-climatizacion.svg" alt="Ilustración de edificio climatizado con aire acondicionado y equipos en la azotea" width="620" height="460" fetchpriority="high">
         </div>
+      </div>
+    </section>
+
+    <!-- ============ PROMOCIONES DEL MES ============
+         El contenido se edita en assets/js/promociones.js -->
+    <section class="promos" id="ofertas" aria-labelledby="ofertas-titulo">
+      <div class="container">
+        <header class="promos__head">
+          <div>
+            <p class="tag">Ofertas por tiempo limitado</p>
+            <h2 id="ofertas-titulo">Promociones del mes</h2>
+          </div>
+          <p class="promos__validity" id="promo-vigencia"></p>
+        </header>
+
+        <div class="carousel" aria-roledescription="carrusel" aria-label="Promociones del mes">
+          <div class="carousel__track" id="promo-track" tabindex="0"></div>
+          <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Promoción anterior">‹</button>
+          <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Promoción siguiente">›</button>
+          <div class="carousel__dots" id="promo-dots"></div>
+        </div>
+
+        <div class="offers" id="promo-offers"></div>
+        <noscript><p>Vea nuestras promociones escribiéndonos por WhatsApp.</p></noscript>
       </div>
     </section>
 
@@ -219,7 +253,7 @@
               <span class="card__badge">Más vendido</span>
               <h3>Mini Split Inverter</h3>
               <p>Ahorro de energía, funcionamiento silencioso y confort constante para hogares y oficinas.</p>
-              <button class="card__cta js-quote" data-product="Mini Split Inverter">Cotizar este equipo</button>
+              <button class="card__cta js-quote" data-product="Mini Split Inverter">Agregar a cotización</button>
             </div>
           </article>
           <article class="card reveal">
@@ -227,7 +261,7 @@
             <div class="card__body">
               <h3>Multi Split</h3>
               <p>Una sola unidad exterior para climatizar varias habitaciones de forma independiente.</p>
-              <button class="card__cta js-quote" data-product="Multi Split">Cotizar este equipo</button>
+              <button class="card__cta js-quote" data-product="Multi Split">Agregar a cotización</button>
             </div>
           </article>
           <article class="card reveal">
@@ -235,7 +269,7 @@
             <div class="card__body">
               <h3>VRF / VRV</h3>
               <p>Flujo de refrigerante variable para edificios, hoteles y comercios con alta eficiencia.</p>
-              <button class="card__cta js-quote" data-product="Sistema VRF / VRV">Cotizar este equipo</button>
+              <button class="card__cta js-quote" data-product="Sistema VRF / VRV">Agregar a cotización</button>
             </div>
           </article>
           <article class="card reveal">
@@ -243,7 +277,7 @@
             <div class="card__body">
               <h3>Paquete (Rooftop)</h3>
               <p>Unidades compactas de techo para locales comerciales, naves y supermercados.</p>
-              <button class="card__cta js-quote" data-product="Paquete Rooftop">Cotizar este equipo</button>
+              <button class="card__cta js-quote" data-product="Paquete Rooftop">Agregar a cotización</button>
             </div>
           </article>
           <article class="card reveal">
@@ -251,7 +285,7 @@
             <div class="card__body">
               <h3>Manejadoras (AHU)</h3>
               <p>Tratamiento y distribución de aire para proyectos comerciales e industriales.</p>
-              <button class="card__cta js-quote" data-product="Manejadora de aire (AHU)">Cotizar este equipo</button>
+              <button class="card__cta js-quote" data-product="Manejadora de aire (AHU)">Agregar a cotización</button>
             </div>
           </article>
           <article class="card reveal">
@@ -259,7 +293,7 @@
             <div class="card__body">
               <h3>Chillers</h3>
               <p>Enfriamiento de agua de alta capacidad para industria, hospitales y grandes edificios.</p>
-              <button class="card__cta js-quote" data-product="Chiller">Cotizar este equipo</button>
+              <button class="card__cta js-quote" data-product="Chiller">Agregar a cotización</button>
             </div>
           </article>
           <article class="card reveal">
@@ -267,7 +301,7 @@
             <div class="card__body">
               <h3>Fan Coils</h3>
               <p>Unidades terminales tipo cassette, ducto o piso-techo para sistemas de agua helada.</p>
-              <button class="card__cta js-quote" data-product="Fan Coil">Cotizar este equipo</button>
+              <button class="card__cta js-quote" data-product="Fan Coil">Agregar a cotización</button>
             </div>
           </article>
           <article class="card card--promo reveal">
@@ -294,34 +328,42 @@
           <article class="mat reveal">
             <img src="assets/img/ilustraciones/tuberia-cobre.svg" alt="Rollo de tubería de cobre ASTM B280" width="240" height="180" loading="lazy">
             <h3>Tuberías de cobre</h3><p>Rollos y tramos ASTM B280 para refrigeración.</p>
+            <button class="mat__add js-quote" data-product="Tuberías de cobre">+ Agregar</button>
           </article>
           <article class="mat reveal">
             <img src="assets/img/ilustraciones/aislantes.svg" alt="Aislantes térmicos de espuma elastomérica y fibra" width="240" height="180" loading="lazy">
             <h3>Aislantes térmicos</h3><p>Espuma elastomérica, fibra y cintas aislantes.</p>
+            <button class="mat__add js-quote" data-product="Aislantes térmicos">+ Agregar</button>
           </article>
           <article class="mat reveal">
             <img src="assets/img/ilustraciones/ducteria.svg" alt="Ductos de lámina galvanizada y accesorios" width="240" height="180" loading="lazy">
             <h3>Ductería y accesorios</h3><p>Lámina galvanizada, ducto flexible, codos y uniones.</p>
+            <button class="mat__add js-quote" data-product="Ductería y accesorios">+ Agregar</button>
           </article>
           <article class="mat reveal">
             <img src="assets/img/ilustraciones/rejillas-difusores.svg" alt="Rejillas, difusores circulares y louvers" width="240" height="180" loading="lazy">
             <h3>Rejillas, difusores y louvers</h3><p>Suministro, retorno y extracción de aire.</p>
+            <button class="mat__add js-quote" data-product="Rejillas, difusores y louvers">+ Agregar</button>
           </article>
           <article class="mat reveal">
             <img src="assets/img/ilustraciones/soporteria.svg" alt="Soportería: canal tipo strut, varilla roscada y herrajes" width="240" height="180" loading="lazy">
             <h3>Soportería y herrajes</h3><p>Canales, varilla roscada, bases y anclajes.</p>
+            <button class="mat__add js-quote" data-product="Soportería y herrajes">+ Agregar</button>
           </article>
           <article class="mat reveal">
             <img src="assets/img/ilustraciones/valvulas-accesorios.svg" alt="Válvula de bola de bronce y conexiones de cobre" width="240" height="180" loading="lazy">
             <h3>Válvulas y accesorios</h3><p>Válvulas, conexiones de cobre y bronce, filtros.</p>
+            <button class="mat__add js-quote" data-product="Válvulas y accesorios">+ Agregar</button>
           </article>
           <article class="mat reveal">
             <img src="assets/img/ilustraciones/refrigerantes.svg" alt="Cilindros de refrigerante R-410A, R-32 y R-134a" width="240" height="180" loading="lazy">
             <h3>Refrigerantes</h3><p>R-410A, R-32, R-134a y otros gases.</p>
+            <button class="mat__add js-quote" data-product="Refrigerantes">+ Agregar</button>
           </article>
           <article class="mat reveal">
             <img src="assets/img/ilustraciones/herramientas.svg" alt="Manómetros de refrigeración, cinta y llave" width="240" height="180" loading="lazy">
             <h3>Consumibles y herramientas</h3><p>Manómetros, cintas, soldadura y más.</p>
+            <button class="mat__add js-quote" data-product="Consumibles y herramientas">+ Agregar</button>
           </article>
         </div>
         <div class="center reveal">
@@ -420,6 +462,30 @@
       </div>
     </section>
 
+    <!-- ============ EXPORTACIÓN AL CARIBE ============ -->
+    <section class="section caribe" id="caribe" aria-labelledby="caribe-titulo">
+      <div class="container caribe__grid">
+        <div class="caribe__art reveal">
+          <img src="assets/img/ilustraciones/caribe.svg" alt="Ilustración de ruta de envío marítimo y aéreo desde Panamá hacia las islas del Caribe" width="480" height="320" loading="lazy">
+        </div>
+        <div class="caribe__text reveal">
+          <p class="tag">Exportación</p>
+          <h2 id="caribe-titulo">Despachamos a las islas del Caribe</h2>
+          <p class="caribe__lead">Desde Panamá, puerta logística de las Américas, enviamos equipos de aire acondicionado y materiales de refrigeración a contratistas, distribuidores y proyectos en el Caribe.</p>
+          <p class="caribe__en" lang="en">We supply HVAC equipment and refrigeration materials to the Caribbean islands. Ask for a quote on WhatsApp.</p>
+          <ul class="checks">
+            <li>Consolidamos equipos y materiales en un solo pedido</li>
+            <li>Embalaje protegido para envío marítimo o aéreo</li>
+            <li>Le acompañamos con la documentación de exportación</li>
+            <li>Atención directa por WhatsApp</li>
+          </ul>
+          <a class="btn btn--primary btn--lg js-wa" data-msg="Hola Mr. Pronto, quiero cotizar un envío al Caribe. Isla/país:" href="#contacto">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> Cotizar envío al Caribe
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PREGUNTAS FRECUENTES ============ -->
     <section class="section" id="preguntas" aria-labelledby="faq-titulo">
       <div class="container container--narrow">
@@ -442,7 +508,7 @@
           </details>
           <details class="reveal">
             <summary>¿Hacen despachos fuera de La Chorrera?</summary>
-            <p>Sí, realizamos despacho local y coordinamos envíos nacionales e internacionales. Consúltenos por WhatsApp.</p>
+            <p>Sí. Realizamos despacho local, enviamos a todo Panamá y exportamos a las islas del Caribe. Consúltenos por WhatsApp.</p>
           </details>
           <details class="reveal">
             <summary>¿Cómo sé cuántos BTU necesito?</summary>
@@ -573,6 +639,24 @@
     </div>
   </footer>
 
+  <!-- Mi cotización (carrito) -->
+  <div class="cart-backdrop" hidden></div>
+  <aside class="cart" id="cart" aria-label="Mi cotización" aria-hidden="true">
+    <div class="cart__head">
+      <h2>Mi cotización</h2>
+      <button class="cart__close" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <ul class="cart__list" id="cart-list"></ul>
+    <p class="cart__empty" id="cart-empty">Aún no ha agregado productos. Use los botones “Agregar” de equipos, materiales u ofertas.</p>
+    <div class="cart__foot">
+      <button class="btn btn--wa btn--block btn--lg" type="button" id="cart-send">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> Enviar cotización por WhatsApp
+      </button>
+      <button class="cart__clear" type="button" id="cart-clear">Vaciar lista</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <!-- Botón flotante de WhatsApp -->
   <a class="wa-float js-wa" data-msg="Hola Mr. Pronto, quiero información." href="#contacto" aria-label="Escríbanos por WhatsApp">
     <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
@@ -583,6 +667,7 @@
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.9.92-3-.2-.31a8.2 8.2 0 1 1 6.85 3.74Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.63.8-.78.96-.29.19-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.33a.45.45 0 0 0-.02-.43c-.06-.12-.55-1.33-.76-1.82s-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.69c1.55.67 2.16.73 2.94.61a2.5 2.5 0 0 0 1.65-1.16 2.04 2.04 0 0 0 .14-1.16c-.06-.1-.22-.16-.47-.28Z"/></symbol>
   </svg>
 
-  <script src="assets/js/main.js?v=1" defer></script>
+  <script src="assets/js/promociones.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=2" defer></script>
 </body>
 </html>
