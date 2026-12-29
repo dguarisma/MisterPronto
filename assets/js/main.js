@@ -303,14 +303,24 @@ const CONFIG = {
     .sort((a, b) => (a.sec.compareDocumentPosition(b.sec) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
   let compact = false;
   let ticking = false;
+  let fullHeight = 0;
+  const keepSpace = () => {
+    const lost = compact ? fullHeight - header.getBoundingClientRect().height : 0;
+    header.style.marginBottom = lost > 0 ? `${lost}px` : '';
+  };
+  // El menú se achica con animación: el margen se ajusta en cada cuadro
+  if ('ResizeObserver' in window) new ResizeObserver(keepSpace).observe(header);
   const update = () => {
     ticking = false;
     const y = window.scrollY;
-    // Histéresis: se compacta pasados 120px y vuelve arriba de 20px (evita parpadeo)
-    const next = compact ? y > 20 : y > 120;
+    // El margen guarda el alto que el menú pierde al compactarse: así la página no salta.
+    // Se compacta pasados 130px y vuelve arriba de 70px, antes de que ese hueco se vea.
+    const next = compact ? y > 70 : y > 130;
     if (next !== compact) {
       compact = next;
+      if (compact) fullHeight = header.getBoundingClientRect().height;
       header.classList.toggle('is-scrolled', compact);
+      keepSpace();
       syncHeader();
     }
     // Sección activa: la última cuyo borde superior pasó la línea del 35% de la pantalla
@@ -324,7 +334,18 @@ const CONFIG = {
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  // Si cambia el ancho (girar el celular), el alto del menú se vuelve a medir
+  let lastWidth = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth !== lastWidth) {
+      lastWidth = window.innerWidth;
+      compact = false;
+      header.classList.remove('is-scrolled');
+      keepSpace();
+      syncHeader();
+    }
+    onScroll();
+  });
   update();
 
   /* Animaciones de aparición */
