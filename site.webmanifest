@@ -2,7 +2,7 @@
   "name": "Mr. Pronto, S.A.",
   "short_name": "Mr. Pronto",
   "description": "Aires acondicionados y materiales de refrigeración en La Chorrera, Panamá.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#071131",

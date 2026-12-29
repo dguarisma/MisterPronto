@@ -78,11 +78,21 @@ p { margin: 0 0 1em; }
 
 /* ---------- Encabezado ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--navy); transition: box-shadow .25s; }
-.site-header.is-scrolled { box-shadow: 0 6px 24px -10px rgba(0,0,0,.5); }
-.nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 0; transition: padding .25s; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.98); backdrop-filter: blur(10px); transition: box-shadow .25s; }
+.site-header.is-scrolled { box-shadow: 0 6px 24px -12px rgba(7,17,49,.35); }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 0; transition: padding .25s; }
 .site-header.is-scrolled .nav-wrap { padding: 8px 0; }
 .site-header.is-scrolled .header-right { gap: 0; }
+.site-header.is-scrolled .contact-bar, .site-header.is-scrolled .brand__text { display: none; }
+
+/* Marca: logotipo oficial + nombre del rubro + eslogan con trazo amarillo */
+.brand { display: flex; align-items: center; gap: 16px; flex: none; text-decoration: none; }
+.brand__logo { width: 170px; height: auto; }
+.brand__logo--compact { display: none; }
+.site-header.is-scrolled .brand__logo--full { display: none; }
+.site-header.is-scrolled .brand__logo--compact { display: block; width: 190px; }
+
+.header-right { gap: 0; }
 .site-header.is-scrolled .contact-bar { display: none; }
 
 /* Marca: logotipo oficial (completo arriba, horizontal al bajar) */
@@ -532,22 +542,17 @@ a:focus-visible, button:focus-visible { outline-color: var(--orange); }
 .btn--primary { background: var(--yellow); color: var(--navy); box-shadow: 0 10px 24px -12px rgba(228,156,36,.9); }
 .btn--wa { color: var(--navy); }
 
-/* Encabezado sobre azul tinta */
-.contact-bar a { color: #fff; }
-.contact-bar a:hover { color: var(--yellow); }
-.contact-bar li + li { border-left-color: rgba(255,255,255,.2); }
+/* Encabezado claro con la marca */
+.brand__text { display: flex; flex-direction: column; gap: 6px; padding-left: 16px; border-left: 2px solid var(--navy); }
+.brand__name { font: italic 900 1.55rem/1 var(--font-display); text-transform: uppercase; letter-spacing: 0; color: var(--navy); white-space: nowrap; }
+.brand__slogan { position: relative; max-width: 17em; white-space: normal; font: italic 600 .78rem/1.25 var(--font-body); color: var(--royal, #183d85); padding-bottom: 8px; }
+.brand__slogan::after { content: ""; position: absolute; left: 0; right: 8%; bottom: 0; height: 3px; border-radius: 50%; background: linear-gradient(90deg, transparent, var(--orange) 25%, var(--yellow) 75%, transparent); }
 .contact-bar__ico { background: var(--yellow); }
 .contact-bar__ico svg { fill: var(--navy); }
-.nav > ul > li > a, .nav__sub-toggle { color: #fff; }
-.nav > ul > li > a:hover, .nav__sub-toggle:hover { background: rgba(255,255,255,.12); }
-.nav > ul > li > a.is-active, .nav__sub-toggle.is-active { background: var(--yellow); color: var(--navy); }
+.contact-bar a:hover { color: var(--royal, #183d85); }
 .nav__sub { border-top-color: var(--yellow); }
 .nav__hot { color: var(--royal, #183d85) !important; }
-.cart-btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
-.cart-btn:hover { border-color: var(--yellow); }
 .cart-btn__count { background: var(--yellow); color: var(--navy); }
-.nav-toggle { background: rgba(255,255,255,.12); }
-.nav-toggle span { background: #fff; }
 .promo-strip { background: var(--yellow); color: var(--navy); }
 .promo-strip__fire { background: var(--navy); color: var(--yellow); }
 
@@ -600,7 +605,6 @@ a:focus-visible, button:focus-visible { outline-color: var(--orange); }
 .footer a:hover { color: var(--yellow); }
 
 @media (max-width: 960px) {
-  .nav { background: var(--navy); }
   .hero__grid { grid-template-columns: 1fr; }
   .hero__photo { display: none; }
   .about { grid-template-columns: 1fr; }
@@ -652,3 +656,40 @@ a:focus-visible, button:focus-visible { outline-color: var(--orange); }
   .slide { align-content: start; gap: 16px; }
   .slide__art img, .slide__art img[src$=".svg"] { width: 100%; max-width: none; aspect-ratio: 16 / 10; }
 }
+
+/* ---------- Usabilidad: zonas táctiles y contraste ---------- */
+.card__cta { padding: 8px 0; min-height: 40px; }
+.footer a { display: inline-block; padding: 5px 0; }
+.footer ul { gap: 0; }
+.carousel__dots button { position: relative; }
+.carousel__dots button::after { content: ""; position: absolute; inset: -12px -4px; }
+@media (max-width: 640px) { .brand { padding: 10px 0; } }
+.offer__stock--pocas { color: #8f5b00; }
+.offer__stock--disponible { color: #12793a; }
+
+@media (max-width: 1260px) { .brand__text { display: none; } }
+@media (min-width: 521px) and (max-width: 960px) { .brand__text { display: flex; } }
+@media (max-width: 1100px) { .brand__logo, .site-header.is-scrolled .brand__logo--compact { width: 150px; } }
+@media (max-width: 640px) {
+  .brand__logo--full, .site-header.is-scrolled .brand__logo--full { display: none; }
+  .brand__logo--compact, .site-header.is-scrolled .brand__logo--compact { display: block; width: 138px; }
+}
+@media (max-width: 640px) { .brand__text { display: none; } }
+
+/* ---------- Logos de las marcas distribuidas ---------- */
+.brand-chip { width: 200px; height: 92px; padding: 16px 22px; background: #fff; }
+.brand-chip img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.brand-chip--lg img { width: 118px; }
+.brand-chip--hisense img { width: 140px; }
+.brand-chip--royal img { width: 140px; }
+@media (max-width: 640px) {
+  .brand-chip { width: auto; height: 68px; padding: 10px; }
+  .brand-chip--lg img { width: 74px; }
+  .brand-chip--hisense img, .brand-chip--royal img { width: 84px; }
+}
+
+/* ---------- Fotos de producto (manual de marca) ---------- */
+.card__media img.card__photo { object-fit: cover; border-radius: 10px 10px 0 0; }
+.offer__img img[src$=".webp"] { object-fit: cover; border-radius: 8px; }
+.brand { flex-direction: row; }
+@media (max-width: 640px) { .card__media img.card__photo { border-radius: 8px; } }
