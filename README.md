@@ -3,6 +3,17 @@
 Sitio de una sola página, sin instalaciones ni programas especiales: solo HTML, CSS y JavaScript.
 Funciona en celular, tablet y computadora.
 
+## Panel de administración
+
+El contenido está en `data/contenido.json` y `data/promociones.json`. Se edita en
+<https://app.pagescms.org> (inicie sesión con GitHub y abra este repositorio; al cliente
+se le invita por correo en *Collaborators*). Al guardar, GitHub genera `index.html` y
+publica.
+
+No edite `index.html` ni `assets/js/promociones.js`: se generan. El diseño está en
+`plantilla/pagina.tpl`. Para generar en local: `python3 herramientas/construir.py`.
+(Las secciones de abajo que indican editar esos archivos quedan reemplazadas por el panel.)
+
 ## Estructura
 
 ```

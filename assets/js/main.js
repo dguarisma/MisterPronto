@@ -2,10 +2,9 @@
    Mr. Pronto, S.A. — Configuración y funciones del sitio
    ========================================================= */
 
-/* ---------- EDITAR AQUÍ ----------
-   whatsapp: número con código de país, solo dígitos (507 = Panamá) */
+/* El número de WhatsApp se cambia en data/contenido.json (o desde el panel) */
 const CONFIG = {
-  whatsapp: '50761567802',
+  whatsapp: (window.SITIO && window.SITIO.whatsapp) || '50761567802',
 };
 
 (function () {

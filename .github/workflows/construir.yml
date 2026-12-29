@@ -1,0 +1,31 @@
+name: Actualizar sitio
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'plantilla/**', 'herramientas/**', 'assets/css/**', 'assets/js/main.js']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: actualizar-sitio
+  cancel-in-progress: false
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 herramientas/construir.py
+      - name: Guardar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Sitio generado desde el panel"
+          git push
+          # Los commits hechos por Actions no publican solos en GitHub Pages
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

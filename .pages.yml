@@ -1,0 +1,643 @@
+# Panel de administración (https://app.pagescms.org)
+{
+  "media": {
+    "input": "assets/img",
+    "output": "assets/img",
+    "categories": [
+      "image"
+    ]
+  },
+  "content": [
+    {
+      "name": "promociones",
+      "label": "Promociones del mes",
+      "type": "file",
+      "path": "data/promociones.json",
+      "fields": [
+        {
+          "name": "mes",
+          "label": "Mes",
+          "type": "string"
+        },
+        {
+          "name": "franja",
+          "label": "Franja superior",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "vigencia",
+          "label": "Vigencia y condiciones",
+          "type": "string"
+        },
+        {
+          "name": "banners",
+          "label": "Banners del carrusel",
+          "type": "object",
+          "fields": [
+            {
+              "name": "etiqueta",
+              "label": "Etiqueta",
+              "type": "string"
+            },
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "texto",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "name": "boton",
+              "label": "Botón",
+              "type": "string"
+            },
+            {
+              "name": "mensaje",
+              "label": "Mensaje de WhatsApp",
+              "type": "string"
+            },
+            {
+              "name": "imagen",
+              "label": "Imagen",
+              "type": "image",
+              "required": true
+            },
+            {
+              "name": "alt",
+              "label": "Qué se ve en la imagen",
+              "type": "string"
+            },
+            {
+              "name": "color",
+              "label": "Color",
+              "type": "select",
+              "options": {
+                "values": [
+                  {
+                    "value": "navy",
+                    "label": "Azul tinta"
+                  },
+                  {
+                    "value": "naranja",
+                    "label": "Amarillo"
+                  },
+                  {
+                    "value": "azul",
+                    "label": "Azul royal"
+                  }
+                ]
+              }
+            }
+          ],
+          "list": {
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{titulo}"
+            }
+          }
+        },
+        {
+          "name": "ofertas",
+          "label": "Ofertas",
+          "type": "object",
+          "fields": [
+            {
+              "name": "nombre",
+              "label": "Producto",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "marca",
+              "label": "Marca",
+              "type": "string"
+            },
+            {
+              "name": "descripcion",
+              "label": "Descripción",
+              "type": "string"
+            },
+            {
+              "name": "imagen",
+              "label": "Imagen",
+              "type": "image",
+              "required": true
+            },
+            {
+              "name": "precio",
+              "label": "Precio (vacío = consultar)",
+              "type": "number"
+            },
+            {
+              "name": "precioAntes",
+              "label": "Precio anterior",
+              "type": "number"
+            },
+            {
+              "name": "etiqueta",
+              "label": "Etiqueta",
+              "type": "string"
+            },
+            {
+              "name": "stock",
+              "label": "Disponibilidad",
+              "type": "select",
+              "options": {
+                "values": [
+                  {
+                    "value": "disponible",
+                    "label": "Disponible"
+                  },
+                  {
+                    "value": "pocas",
+                    "label": "Pocas unidades"
+                  },
+                  {
+                    "value": "agotado",
+                    "label": "Agotado"
+                  }
+                ]
+              }
+            }
+          ],
+          "list": {
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{nombre}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "contenido",
+      "label": "Contenido del sitio",
+      "type": "file",
+      "path": "data/contenido.json",
+      "fields": [
+        {
+          "name": "contacto",
+          "label": "Contacto y horario",
+          "type": "object",
+          "fields": [
+            {
+              "name": "whatsapp",
+              "label": "WhatsApp (solo números, con 507)",
+              "type": "string",
+              "pattern": {
+                "regex": "^\\d{10,15}$",
+                "message": "Solo números, ej. 50761567802"
+              },
+              "required": true
+            },
+            {
+              "name": "telefono",
+              "label": "Teléfono como se muestra",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "correo",
+              "label": "Correo",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "instagram",
+              "label": "Usuario de Instagram (sin @)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "local",
+              "label": "Local y plaza",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "sector",
+              "label": "Sector",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "ciudad",
+              "label": "Ciudad",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "provincia",
+              "label": "Provincia",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "mapa",
+              "label": "Texto para buscar en el mapa",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "semana_abre",
+              "label": "Lunes a viernes: abre",
+              "type": "string",
+              "pattern": {
+                "regex": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "Use formato 24 horas, ej. 09:00"
+              },
+              "required": true
+            },
+            {
+              "name": "semana_cierra",
+              "label": "Lunes a viernes: cierra",
+              "type": "string",
+              "pattern": {
+                "regex": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "Use formato 24 horas, ej. 09:00"
+              },
+              "required": true
+            },
+            {
+              "name": "sabado_abre",
+              "label": "Sábado: abre",
+              "type": "string",
+              "pattern": {
+                "regex": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "Use formato 24 horas, ej. 09:00"
+              },
+              "required": true
+            },
+            {
+              "name": "sabado_cierra",
+              "label": "Sábado: cierra",
+              "type": "string",
+              "pattern": {
+                "regex": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "message": "Use formato 24 horas, ej. 09:00"
+              },
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "portada",
+          "label": "Portada",
+          "type": "object",
+          "fields": [
+            {
+              "name": "antetitulo",
+              "label": "Antetítulo",
+              "type": "string"
+            },
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string"
+            },
+            {
+              "name": "titulo_destacado",
+              "label": "Título (parte amarilla)",
+              "type": "string"
+            },
+            {
+              "name": "cinta",
+              "label": "Cinta amarilla",
+              "type": "string"
+            },
+            {
+              "name": "texto",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "name": "foto",
+              "label": "Foto grande",
+              "type": "image"
+            },
+            {
+              "name": "tarjetas",
+              "label": "Cuatro tarjetas",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "equipos",
+                  "label": "Tarjeta 1",
+                  "type": "string"
+                },
+                {
+                  "name": "asesoria",
+                  "label": "Tarjeta 2",
+                  "type": "string"
+                },
+                {
+                  "name": "entrega",
+                  "label": "Tarjeta 3",
+                  "type": "string"
+                },
+                {
+                  "name": "marcas",
+                  "label": "Tarjeta 4",
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "equipos",
+          "label": "Aires acondicionados",
+          "type": "object",
+          "fields": [
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string"
+            },
+            {
+              "name": "texto",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "name": "productos",
+              "label": "Productos",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "nombre",
+                  "label": "Nombre",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "descripcion",
+                  "label": "Descripción",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "foto",
+                  "label": "Foto",
+                  "type": "image",
+                  "required": true
+                },
+                {
+                  "name": "texto_foto",
+                  "label": "Qué se ve en la foto (para Google)",
+                  "type": "string"
+                },
+                {
+                  "name": "etiqueta",
+                  "label": "Etiqueta (ej. Más vendido)",
+                  "type": "string"
+                },
+                {
+                  "name": "nombre_cotizacion",
+                  "label": "Nombre en la cotización (si es distinto)",
+                  "type": "string"
+                }
+              ],
+              "list": {
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{nombre}"
+                }
+              }
+            },
+            {
+              "name": "ayuda_titulo",
+              "label": "Tarjeta de ayuda: título",
+              "type": "string"
+            },
+            {
+              "name": "ayuda_texto",
+              "label": "Tarjeta de ayuda: texto",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "materiales",
+          "label": "Materiales",
+          "type": "object",
+          "fields": [
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string"
+            },
+            {
+              "name": "texto",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "name": "productos",
+              "label": "Productos",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "nombre",
+                  "label": "Nombre",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "descripcion",
+                  "label": "Descripción",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "foto",
+                  "label": "Foto",
+                  "type": "image",
+                  "required": true
+                },
+                {
+                  "name": "texto_foto",
+                  "label": "Qué se ve en la foto (para Google)",
+                  "type": "string"
+                },
+                {
+                  "name": "nombre_cotizacion",
+                  "label": "Nombre en la cotización (si es distinto)",
+                  "type": "string"
+                }
+              ],
+              "list": {
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{nombre}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "marcas",
+          "label": "Marcas que distribuimos",
+          "type": "object",
+          "fields": [
+            {
+              "name": "nombre",
+              "label": "Marca",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "logo",
+              "label": "Logo",
+              "type": "image",
+              "required": true
+            }
+          ],
+          "list": {
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{nombre}"
+            }
+          }
+        },
+        {
+          "name": "nosotros",
+          "label": "Nosotros",
+          "type": "object",
+          "fields": [
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string"
+            },
+            {
+              "name": "texto",
+              "label": "Presentación",
+              "type": "text"
+            },
+            {
+              "name": "mision",
+              "label": "Misión",
+              "type": "text"
+            },
+            {
+              "name": "vision",
+              "label": "Visión",
+              "type": "text"
+            },
+            {
+              "name": "personalidad",
+              "label": "Personalidad",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "frase",
+          "label": "Franja amarilla",
+          "type": "object",
+          "fields": [
+            {
+              "name": "linea1",
+              "label": "Línea 1",
+              "type": "string"
+            },
+            {
+              "name": "linea2",
+              "label": "Línea 2",
+              "type": "string"
+            },
+            {
+              "name": "boton",
+              "label": "Botón",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "caribe",
+          "label": "Envíos al Caribe",
+          "type": "object",
+          "fields": [
+            {
+              "name": "titulo",
+              "label": "Título",
+              "type": "string"
+            },
+            {
+              "name": "texto",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "name": "texto_ingles",
+              "label": "Texto en inglés",
+              "type": "text"
+            },
+            {
+              "name": "puntos",
+              "label": "Puntos",
+              "type": "string",
+              "list": true
+            }
+          ]
+        },
+        {
+          "name": "preguntas",
+          "label": "Preguntas frecuentes",
+          "type": "object",
+          "fields": [
+            {
+              "name": "pregunta",
+              "label": "Pregunta",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "respuesta",
+              "label": "Respuesta",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "list": {
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{pregunta}"
+            }
+          }
+        },
+        {
+          "name": "seo",
+          "label": "Google y redes sociales",
+          "type": "object",
+          "fields": [
+            {
+              "name": "titulo",
+              "label": "Título de la pestaña y de Google",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "titulo_compartir",
+              "label": "Título al compartir",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "descripcion",
+              "label": "Descripción",
+              "type": "text",
+              "required": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

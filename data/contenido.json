@@ -1,0 +1,221 @@
+{
+  "contacto": {
+    "whatsapp": "50761567802",
+    "telefono": "+507 6156-7802",
+    "correo": "mr.prontopty@gmail.com",
+    "instagram": "mr.prontopty",
+    "local": "Local 13, Green Plaza",
+    "sector": "Costa Verde",
+    "ciudad": "La Chorrera",
+    "provincia": "Panamá Oeste",
+    "mapa": "Green Plaza Costa Verde La Chorrera Panamá",
+    "semana_abre": "09:00",
+    "semana_cierra": "18:00",
+    "sabado_abre": "09:00",
+    "sabado_cierra": "13:00"
+  },
+  "seo": {
+    "titulo": "Mr. Pronto | Soluciones de Climatización en La Chorrera",
+    "titulo_compartir": "Mr. Pronto | La forma más rápida de climatizar tu espacio",
+    "descripcion": "Aires acondicionados LG, Hisense y Royal en La Chorrera, Panamá. Disponibilidad inmediata, entrega rápida y asesoría técnica. Cotiza por WhatsApp."
+  },
+  "portada": {
+    "antetitulo": "Soluciones de climatización",
+    "titulo": "La forma más rápida",
+    "titulo_destacado": "de climatizar tu espacio",
+    "cinta": "Calidad y disponibilidad inmediata",
+    "texto": "Más que vender equipos, te ayudamos a encontrar la solución ideal.",
+    "foto": "assets/img/marca/equipo-piso-techo.webp",
+    "tarjetas": {
+      "equipos": "Aires acondicionados comerciales",
+      "asesoria": "Asesoría, ingeniería y soporte técnico",
+      "entrega": "Entrega rápida y segura",
+      "marcas": "Múltiples marcas"
+    }
+  },
+  "equipos": {
+    "titulo": "Aires acondicionados",
+    "texto": "Desde un cuarto hasta un edificio completo. Te ayudamos a elegir la tecnología y la capacidad correcta.",
+    "productos": [
+      {
+        "nombre": "Mini Split Inverter",
+        "descripcion": "Ahorro de energía, funcionamiento silencioso y confort constante para hogares y oficinas.",
+        "foto": "assets/img/marca/equipo-split.webp",
+        "texto_foto": "Aire acondicionado Mini Split Inverter con unidad interior y condensadora",
+        "etiqueta": "Más vendido",
+        "nombre_cotizacion": "Mini Split Inverter"
+      },
+      {
+        "nombre": "Multi Split",
+        "descripcion": "Una sola unidad exterior para climatizar varias habitaciones de forma independiente.",
+        "foto": "assets/img/ilustraciones/multi-split.svg",
+        "texto_foto": "Sistema Multi Split con una condensadora y varias unidades interiores",
+        "etiqueta": "",
+        "nombre_cotizacion": "Multi Split"
+      },
+      {
+        "nombre": "VRF / VRV",
+        "descripcion": "Flujo de refrigerante variable para edificios, hoteles y comercios con alta eficiencia.",
+        "foto": "assets/img/marca/equipo-condensadora.webp",
+        "texto_foto": "Sistema VRF / VRV de flujo de refrigerante variable",
+        "etiqueta": "",
+        "nombre_cotizacion": "Sistema VRF / VRV"
+      },
+      {
+        "nombre": "Paquete (Rooftop)",
+        "descripcion": "Unidades compactas de techo para locales comerciales, naves y supermercados.",
+        "foto": "assets/img/ilustraciones/rooftop.svg",
+        "texto_foto": "Equipo de aire acondicionado tipo paquete Rooftop en techo",
+        "etiqueta": "",
+        "nombre_cotizacion": "Paquete Rooftop"
+      },
+      {
+        "nombre": "Manejadoras (AHU)",
+        "descripcion": "Tratamiento y distribución de aire para proyectos comerciales e industriales.",
+        "foto": "assets/img/ilustraciones/manejadora-ahu.svg",
+        "texto_foto": "Manejadora de aire AHU con filtros, serpentín y ventilador",
+        "etiqueta": "",
+        "nombre_cotizacion": "Manejadora de aire (AHU)"
+      },
+      {
+        "nombre": "Chillers",
+        "descripcion": "Enfriamiento de agua de alta capacidad para industria, hospitales y grandes edificios.",
+        "foto": "assets/img/ilustraciones/chiller.svg",
+        "texto_foto": "Chiller industrial enfriado por aire con ventiladores y bombas",
+        "etiqueta": "",
+        "nombre_cotizacion": "Chiller"
+      },
+      {
+        "nombre": "Fan Coils",
+        "descripcion": "Unidades terminales tipo cassette, ducto o piso-techo para sistemas de agua helada.",
+        "foto": "assets/img/marca/equipo-cassette.webp",
+        "texto_foto": "Fan Coil tipo cassette instalado en cielo raso",
+        "etiqueta": "",
+        "nombre_cotizacion": "Fan Coil"
+      }
+    ],
+    "ayuda_titulo": "¿No sabes cuál necesitas?",
+    "ayuda_texto": "Cuéntanos el espacio y el uso. Nuestro equipo técnico te recomienda la mejor opción sin costo."
+  },
+  "materiales": {
+    "titulo": "Materiales de aire acondicionado y refrigeración",
+    "texto": "Todo lo que tu instalación necesita, en stock y listo para despacho.",
+    "productos": [
+      {
+        "nombre": "Tuberías de cobre",
+        "descripcion": "Rollos y tramos ASTM B280 para refrigeración.",
+        "foto": "assets/img/ilustraciones/tuberia-cobre.svg",
+        "texto_foto": "Rollo de tubería de cobre ASTM B280",
+        "nombre_cotizacion": "Tuberías de cobre"
+      },
+      {
+        "nombre": "Aislantes térmicos",
+        "descripcion": "Espuma elastomérica, fibra y cintas aislantes.",
+        "foto": "assets/img/ilustraciones/aislantes.svg",
+        "texto_foto": "Aislantes térmicos de espuma elastomérica y fibra",
+        "nombre_cotizacion": "Aislantes térmicos"
+      },
+      {
+        "nombre": "Ductería y accesorios",
+        "descripcion": "Lámina galvanizada, ducto flexible, codos y uniones.",
+        "foto": "assets/img/ilustraciones/ducteria.svg",
+        "texto_foto": "Ductos de lámina galvanizada y accesorios",
+        "nombre_cotizacion": "Ductería y accesorios"
+      },
+      {
+        "nombre": "Rejillas, difusores y louvers",
+        "descripcion": "Suministro, retorno y extracción de aire.",
+        "foto": "assets/img/ilustraciones/rejillas-difusores.svg",
+        "texto_foto": "Rejillas, difusores circulares y louvers",
+        "nombre_cotizacion": "Rejillas, difusores y louvers"
+      },
+      {
+        "nombre": "Soportería y herrajes",
+        "descripcion": "Canales, varilla roscada, bases y anclajes.",
+        "foto": "assets/img/ilustraciones/soporteria.svg",
+        "texto_foto": "Soportería: canal tipo strut, varilla roscada y herrajes",
+        "nombre_cotizacion": "Soportería y herrajes"
+      },
+      {
+        "nombre": "Válvulas y accesorios",
+        "descripcion": "Válvulas, conexiones de cobre y bronce, filtros.",
+        "foto": "assets/img/ilustraciones/valvulas-accesorios.svg",
+        "texto_foto": "Válvula de bola de bronce y conexiones de cobre",
+        "nombre_cotizacion": "Válvulas y accesorios"
+      },
+      {
+        "nombre": "Refrigerantes",
+        "descripcion": "R-410A, R-32, R-134a y otros gases.",
+        "foto": "assets/img/ilustraciones/refrigerantes.svg",
+        "texto_foto": "Cilindros de refrigerante R-410A, R-32 y R-134a",
+        "nombre_cotizacion": "Refrigerantes"
+      },
+      {
+        "nombre": "Consumibles y herramientas",
+        "descripcion": "Manómetros, cintas, soldadura y más.",
+        "foto": "assets/img/ilustraciones/herramientas.svg",
+        "texto_foto": "Manómetros de refrigeración, cinta y llave",
+        "nombre_cotizacion": "Consumibles y herramientas"
+      }
+    ]
+  },
+  "nosotros": {
+    "titulo": "Rápida, confiable y resolutiva",
+    "texto": "Mr. Pronto nace para brindar una respuesta ágil, confiable y sencilla a las necesidades de climatización, conectando a técnicos instaladores y clientes finales con soluciones oportunas para cada proyecto. Encontrar rápido y comprar seguro.",
+    "mision": "Ofrecemos equipos de aire acondicionado, para técnicos instaladores y público general. Facilitamos una compra ágil a través de redes sociales o en nuestro local físico, con disponibilidad inmediata, entrega directa y acompañamiento durante todo el proceso.",
+    "vision": "Ser una marca reconocida por su rapidez, disponibilidad, eficiencia y confianza, convirtiéndonos en el distribuidor líder de equipos de aire acondicionado comercial ligero en Panamá.",
+    "personalidad": "Somos una marca moderna, ágil y confiable. Hablamos de manera clara y cercana, ofreciendo soluciones rápidas y sencillas, con seguridad, practicidad y disposición para ayudar."
+  },
+  "frase": {
+    "linea1": "El calor no espera.",
+    "linea2": "Nosotros tampoco.",
+    "boton": "¿Qué espacio quieres enfriar?"
+  },
+  "caribe": {
+    "titulo": "Despachamos a las islas del Caribe",
+    "texto": "Desde Panamá, puerta logística de las Américas, enviamos equipos de aire acondicionado y materiales de refrigeración a contratistas, distribuidores y proyectos en el Caribe.",
+    "texto_ingles": "We supply HVAC equipment and refrigeration materials to the Caribbean islands. Ask for a quote on WhatsApp.",
+    "puntos": [
+      "Consolidamos equipos y materiales en un solo pedido",
+      "Embalaje protegido para envío marítimo o aéreo",
+      "Te acompañamos con la documentación de exportación",
+      "Atención directa por WhatsApp"
+    ]
+  },
+  "marcas": [
+    {
+      "nombre": "LG",
+      "logo": "assets/img/marcas/lg.svg"
+    },
+    {
+      "nombre": "Hisense",
+      "logo": "assets/img/marcas/hisense.svg"
+    },
+    {
+      "nombre": "Royal",
+      "logo": "assets/img/marcas/royal.png"
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Qué marcas de aire acondicionado venden?",
+      "respuesta": "Trabajamos con **LG Electronics**, **Hisense** y **Royal**, en equipos residenciales, comerciales e industriales."
+    },
+    {
+      "pregunta": "¿Venden materiales para instalar aire acondicionado?",
+      "respuesta": "Sí. Tubería de cobre ASTM B280, aislantes, ductería, rejillas y difusores, soportería, válvulas, refrigerantes, consumibles y herramientas."
+    },
+    {
+      "pregunta": "¿Dónde están ubicados?",
+      "respuesta": "Local 13, Green Plaza, Costa Verde, La Chorrera, Panamá Oeste."
+    },
+    {
+      "pregunta": "¿Hacen despachos fuera de La Chorrera?",
+      "respuesta": "Sí. Realizamos despacho local, enviamos a todo Panamá y exportamos a las islas del Caribe. Consúltanos por WhatsApp."
+    },
+    {
+      "pregunta": "¿Cómo sé cuántos BTU necesito?",
+      "respuesta": "Usa nuestra [calculadora de BTU](#calculadora) como referencia y nuestro equipo de asesoría técnica te confirma la capacidad correcta sin costo."
+    }
+  ]
+}
