@@ -86,6 +86,8 @@ const CONFIG = {
     carousel.addEventListener('focusin', stop);
     carousel.addEventListener('focusout', start);
     carousel.addEventListener('touchstart', stop, { passive: true });
+    // Al levantar el dedo vuelve a avanzar solo
+    carousel.addEventListener('touchend', () => setTimeout(start, 4000), { passive: true });
     start();
 
     const STOCK = { pocas: tx('pocas_unidades'), disponible: tx('disponible'), agotado: tx('agotado') };
@@ -145,7 +147,25 @@ const CONFIG = {
       stop(); start();
     }));
     hTrack.addEventListener('touchstart', stop, { passive: true });
+    hTrack.addEventListener('touchend', () => setTimeout(start, 4000), { passive: true });
     start();
+  }
+
+  /* En celular las ofertas son una fila deslizable: también avanza sola */
+  const offers = document.getElementById('promo-offers');
+  if (offers && offers.children.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let pausedUntil = 0;
+    const pause = () => { pausedUntil = Date.now() + 6000; };
+    ['touchstart', 'touchend', 'pointerdown', 'focusin'].forEach((ev) => offers.addEventListener(ev, pause, { passive: true }));
+    setInterval(() => {
+      const end = offers.scrollWidth - offers.clientWidth;
+      const box = offers.getBoundingClientRect();
+      const visible = box.top < window.innerHeight && box.bottom > 0;
+      if (end <= 4 || !visible || Date.now() < pausedUntil) return;
+      const step = offers.children[1].offsetLeft - offers.children[0].offsetLeft;
+      const next = offers.scrollLeft >= end - 4 ? 0 : offers.scrollLeft + step;
+      offers.scrollTo({ left: next, behavior: 'smooth' });
+    }, 3500);
   }
 
   /* Enlaces de WhatsApp (data-msg) */
@@ -175,6 +195,13 @@ const CONFIG = {
     toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
   };
 
+  // La foto se toma de la tarjeta del producto, así también la tienen las listas ya guardadas
+  const thumb = (name) => {
+    const btn = [...document.querySelectorAll('.js-quote')].find((b) => b.dataset.product === name);
+    const img = btn && btn.closest('.card, .mat, .offer')?.querySelector('img');
+    return img ? img.getAttribute('src') : '';
+  };
+
   const render = () => {
     const count = items.reduce((n, it) => n + it.qty, 0);
     cartBtn.querySelector('.cart-btn__count').textContent = count;
@@ -183,6 +210,7 @@ const CONFIG = {
     document.getElementById('cart-send').disabled = !items.length;
     list.innerHTML = items.map((it, i) => `
       <li class="cart__item">
+        ${thumb(it.name) ? `<img class="cart__img" src="${esc(thumb(it.name))}" alt="" width="56" height="56">` : ''}
         <span class="cart__name">${esc(it.name)}</span>
         <span class="qty">
           <button type="button" data-act="dec" data-i="${i}" aria-label="Quitar uno">−</button>

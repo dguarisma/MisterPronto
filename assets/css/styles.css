@@ -717,3 +717,11 @@ a:focus-visible, button:focus-visible { outline-color: var(--orange); }
 .hero__arrow--prev { left: 10px; }
 .hero__arrow--next { right: 10px; }
 @media (max-width: 960px) { .hero__photo .hero__track img { aspect-ratio: 16 / 11; } }
+
+/* ---------- Miniaturas en Mi cotización ---------- */
+.cart__img { flex: none; width: 56px; height: 56px; object-fit: cover; border-radius: 10px; background: var(--ice); }
+.cart__img[src$=".svg"] { object-fit: contain; padding: 3px; }
+.cart__name { min-width: 0; }
+/* El botón de enviar no se sale del panel en pantallas angostas */
+.cart__foot { grid-template-columns: minmax(0, 1fr); }
+.cart__foot .btn { white-space: normal; text-align: center; line-height: 1.2; padding-inline: 1em; }
