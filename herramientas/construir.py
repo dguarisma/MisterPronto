@@ -55,7 +55,7 @@ def imagen(ruta, texto, clase_foto=True):
     return f'<img{clase} src="{e(ruta)}" alt="{e(texto)}" width="240" height="180" loading="lazy">'
 
 
-def equipos(eq):
+def equipos(eq, g):
     filas = []
     for p in eq["productos"]:
         etiqueta = f'\n              <span class="card__badge">{e(p["etiqueta"])}</span>' if p.get("etiqueta") else ""
@@ -65,24 +65,24 @@ def equipos(eq):
             <div class="card__body">{etiqueta}
               <h3>{e(p["nombre"])}</h3>
               <p>{e(p["descripcion"])}</p>
-              <button class="card__cta js-quote" data-product="{cot}">Agregar a cotización</button>
+              <button class="card__cta js-quote" data-product="{cot}">{e(g.get("agregar_a_cotizacion"))}</button>
             </div>
           </article>''')
     filas.append(f'''          <article class="card card--promo reveal">
             <div class="card__body">
               <h3>{e(eq["ayuda_titulo"])}</h3>
               <p>{e(eq["ayuda_texto"])}</p>
-              <a class="btn btn--primary js-wa" data-msg="Hola Mr. Pronto, necesito asesoría para elegir un aire acondicionado." href="#contacto">Pedir asesoría</a>
+              <a class="btn btn--primary js-wa" data-msg="{e(g.get("mensaje_asesoria"))}" href="#contacto">{e(g.get("pedir_asesoria"))}</a>
             </div>
           </article>''')
     return "\n".join(filas)
 
 
-def materiales(mt):
+def materiales(mt, g):
     return "\n".join(f'''          <article class="mat reveal">
             {imagen(p["foto"], p.get("texto_foto") or p["nombre"], False)}
             <h3>{e(p["nombre"])}</h3><p>{e(p["descripcion"])}</p>
-            <button class="mat__add js-quote" data-product="{e(p.get("nombre_cotizacion") or p["nombre"])}">+ Agregar</button>
+            <button class="mat__add js-quote" data-product="{e(p.get("nombre_cotizacion") or p["nombre"])}">{e(g.get("agregar"))}</button>
           </article>''' for p in mt["productos"])
 
 
@@ -94,6 +94,25 @@ def marcas(lista):
     return "\n".join(filas)
 
 
+def slider(fotos):
+    """Fotos del inicio: se deslizan con el dedo y avanzan solas (assets/js/main.js)."""
+    imgs = "\n".join(
+        f'              <img src="{e(f["foto"])}" alt="{e(f.get("texto_foto"))}" width="900" height="1125" '
+        + ('fetchpriority="high">' if i == 0 else 'loading="lazy">') for i, f in enumerate(fotos))
+    puntos = "".join(
+        f'<button type="button" aria-label="Ver foto {i + 1}"' + (' aria-current="true"' if i == 0 else "") + "></button>"
+        for i in range(len(fotos))) if len(fotos) > 1 else ""
+    flechas = ('<button class="hero__arrow hero__arrow--prev" type="button" aria-label="Foto anterior">‹</button>'
+               '<button class="hero__arrow hero__arrow--next" type="button" aria-label="Foto siguiente">›</button>') if len(fotos) > 1 else ""
+    return f'''<div class="hero__photo">
+            <div class="hero__track">
+{imgs}
+            </div>
+            {flechas}
+            <div class="hero__dots">{puntos}</div>
+          </div>'''
+
+
 def preguntas(lista):
     return "\n".join(f'''          <details class="reveal"{" open" if i == 0 else ""}>
             <summary>{e(q["pregunta"])}</summary>
@@ -101,14 +120,14 @@ def preguntas(lista):
           </details>''' for i, q in enumerate(lista))
 
 
-def opciones(c):
+def opciones(c, g):
     def grupo(titulo, productos):
         ops = "\n".join(f'                <option>{e(p.get("nombre_cotizacion") or p["nombre"])}</option>' for p in productos)
-        return f'              <optgroup label="{titulo}">\n{ops}\n              </optgroup>'
-    return grupo("Aires acondicionados", c["equipos"]["productos"]) + "\n" + grupo("Materiales", c["materiales"]["productos"])
+        return f'              <optgroup label="{e(titulo)}">\n{ops}\n              </optgroup>'
+    return grupo(g.get("grupo_equipos"), c["equipos"]["productos"]) + "\n" + grupo(g.get("grupo_materiales"), c["materiales"]["productos"])
 
 
-def datos_estructurados(c):
+def datos_estructurados(c, g):
     ct, seo = c["contacto"], c["seo"]
 
     def ofertas(nombre, productos):
@@ -117,7 +136,7 @@ def datos_estructurados(c):
 
     negocio = {
         "@context": "https://schema.org", "@type": "HVACBusiness", "@id": SITIO + "#negocio",
-        "name": "Mr. Pronto, S.A.", "slogan": "La forma más rápida de climatizar tu espacio",
+        "name": "Mr. Pronto, S.A.", "slogan": g.get("eslogan_google", ""),
         "description": seo["descripcion"], "url": SITIO,
         "logo": SITIO + "assets/img/marca/logo-completo.png", "image": SITIO + "assets/img/og-mrpronto.jpg",
         "telephone": "+" + ct["whatsapp"], "email": ct["correo"],
@@ -149,27 +168,30 @@ def construir():
     c = json.loads(leer("data/contenido.json"))
     promos = json.loads(leer("data/promociones.json"))
     ct = c["contacto"]
+    c["textos"] = json.loads(leer("data/textos.json"))
+    g = c["textos"].get("generales", {})
     if not re.fullmatch(r"\d{10,15}", ct.get("whatsapp", "")):
         sys.exit("ERROR: el WhatsApp debe ser solo dígitos, con 507 delante (ej. 50761567802).")
 
     js = ("/* ARCHIVO GENERADO: no lo edite. Cambie data/promociones.json o use el panel. */\n"
-          f"window.SITIO = {json.dumps({'whatsapp': ct['whatsapp']})};\n"
+          f"window.SITIO = {json.dumps({'whatsapp': ct['whatsapp'], 'textos': c['textos'].get('mensajes', {})}, ensure_ascii=False)};\n"
           f"window.PROMOCIONES = {json.dumps(promos, ensure_ascii=False, indent=2)};\n")
     (RAIZ / "assets/js/promociones.js").write_text(js, encoding="utf-8")
 
     valores = {
-        "equipos_tarjetas": equipos(c["equipos"]),
-        "materiales_tarjetas": materiales(c["materiales"]),
+        "portada_slider": slider(c["portada"]["fotos"]),
+        "equipos_tarjetas": equipos(c["equipos"], g),
+        "materiales_tarjetas": materiales(c["materiales"], g),
         "marcas_lista": marcas(c["marcas"]),
         "marcas_texto": e(lista_es([m["nombre"] for m in c["marcas"]])),
         "opciones_marcas": "\n".join(f'              <option>{e(m["nombre"])}</option>' for m in c["marcas"]),
-        "opciones_productos": opciones(c),
+        "opciones_productos": opciones(c, g),
         "preguntas_lista": preguntas(c["preguntas"]),
         "caribe_puntos": "\n".join(f"            <li>{e(p)}</li>" for p in c["caribe"]["puntos"]),
-        "datos_estructurados": datos_estructurados(c),
+        "datos_estructurados": datos_estructurados(c, g),
         "mapa_url": urllib.parse.quote(ct["mapa"]),
-        "horario": (f'Lunes a viernes {hora(ct["semana_abre"])} – {hora(ct["semana_cierra"])}<br>'
-                    f'Sábado {hora(ct["sabado_abre"])} – {hora(ct["sabado_cierra"])}'),
+        "horario": (f'{e(g.get("lunes_a_viernes"))} {hora(ct["semana_abre"])} – {hora(ct["semana_cierra"])}<br>'
+                    f'{e(g.get("sabado"))} {hora(ct["sabado_abre"])} – {hora(ct["sabado_cierra"])}'),
         "v.css": version("assets/css/styles.css"),
         "v.promos": version("assets/js/promociones.js"),
         "v.main": version("assets/js/main.js"),
@@ -179,6 +201,10 @@ def construir():
         clave = m.group(1)
         if clave in valores:
             return valores[clave]
+        if clave.startswith("textos."):
+            _, seccion, nombre = clave.split(".")
+            # Un texto borrado en el panel queda vacío en vez de romper la publicación
+            return e(c["textos"].get(seccion, {}).get(nombre, ""))
         dato = c
         for parte in clave.split("."):
             if parte not in dato:

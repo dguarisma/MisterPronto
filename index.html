@@ -51,7 +51,7 @@
 
   <link rel="preload" as="image" href="assets/img/marca/fondo-velocidad.webp">
   <!-- Si cambia el CSS o el JS, suba el número ?v= para que los visitantes vean la versión nueva -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=a71c1fce">
+  <link rel="stylesheet" href="assets/css/styles.css?v=bbda8886">
 
   <!-- Datos estructurados (Google) -->
   <script type="application/ld+json">
@@ -380,11 +380,15 @@
             </div>
           </div>
           <div class="hero__photo">
-            <picture>
-              <!-- En celular y tablet la foto no se muestra: así no se descarga -->
-              <source media="(max-width: 960px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-              <img src="assets/img/marca/equipo-piso-techo.webp" alt="Aire acondicionado piso-techo sobre el fondo de velocidad de Mr. Pronto" width="900" height="1178" fetchpriority="high">
-            </picture>
+            <div class="hero__track">
+              <img src="assets/img/marca/equipo-piso-techo.webp" alt="Aire acondicionado piso-techo sobre el fondo de velocidad de Mr. Pronto" width="900" height="1125" fetchpriority="high">
+              <img src="assets/img/marca/equipo-split.webp" alt="Aire acondicionado split de pared" width="900" height="1125" loading="lazy">
+              <img src="assets/img/marca/equipo-cassette.webp" alt="Aire acondicionado tipo cassette en el techo" width="900" height="1125" loading="lazy">
+              <img src="assets/img/marca/equipo-condensadora.webp" alt="Unidad exterior de aire acondicionado en una azotea" width="900" height="1125" loading="lazy">
+              <img src="assets/img/marca/ambiente-sala.webp" alt="Persona descansando en una sala climatizada" width="900" height="1125" loading="lazy">
+            </div>
+            <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Foto anterior">‹</button><button class="hero__arrow hero__arrow--next" type="button" aria-label="Foto siguiente">›</button>
+            <div class="hero__dots"><button type="button" aria-label="Ver foto 1" aria-current="true"></button><button type="button" aria-label="Ver foto 2"></button><button type="button" aria-label="Ver foto 3"></button><button type="button" aria-label="Ver foto 4"></button><button type="button" aria-label="Ver foto 5"></button></div>
           </div>
         </div>
 
@@ -879,7 +883,7 @@
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.9.92-3-.2-.31a8.2 8.2 0 1 1 6.85 3.74Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.63.8-.78.96-.29.19-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.33a.45.45 0 0 0-.02-.43c-.06-.12-.55-1.33-.76-1.82s-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.69c1.55.67 2.16.73 2.94.61a2.5 2.5 0 0 0 1.65-1.16 2.04 2.04 0 0 0 .14-1.16c-.06-.1-.22-.16-.47-.28Z"/></symbol>
   </svg>
 
-  <script src="assets/js/promociones.js?v=7a0abdf4" defer></script>
-  <script src="assets/js/main.js?v=305d5899" defer></script>
+  <script src="assets/js/promociones.js?v=a1716b39" defer></script>
+  <script src="assets/js/main.js?v=bf4d71f0" defer></script>
 </body>
 </html>

@@ -693,3 +693,27 @@ a:focus-visible, button:focus-visible { outline-color: var(--orange); }
 .offer__img img[src$=".webp"] { object-fit: cover; border-radius: 8px; }
 .brand { flex-direction: row; }
 @media (max-width: 640px) { .card__media img.card__photo { border-radius: 8px; } }
+
+/* ---------- Slider de fotos del inicio ---------- */
+.hero__photo { position: relative; width: 100%; max-width: 400px; margin-inline: auto; min-width: 0; }
+.hero__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: 22px; border-bottom: 8px solid var(--yellow); box-shadow: 0 30px 50px -20px rgba(0,0,0,.6); }
+.hero__track::-webkit-scrollbar { display: none; }
+.hero__photo .hero__track img { flex: 0 0 100%; width: 100%; max-width: none; margin: 0; aspect-ratio: 4 / 5; object-fit: cover; scroll-snap-align: start; border: 0; border-radius: 0; box-shadow: none; }
+.hero__dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.hero__dots button { position: relative; width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.45); cursor: pointer; transition: width .25s, background .25s; }
+.hero__dots button::after { content: ""; position: absolute; inset: -12px -4px; }
+.hero__dots button[aria-current] { width: 28px; background: var(--yellow); }
+@media (max-width: 960px) {
+  .hero__photo { display: block; }
+  .hero__photo .hero__track img { aspect-ratio: 16 / 11; }
+  .hero__photo { max-width: 560px; }
+}
+
+.hero__photo .hero__track img { aspect-ratio: 1 / 1; }
+.hero__dots { position: absolute; left: 0; right: 0; bottom: 22px; margin: 0; }
+.hero__dots button { box-shadow: 0 0 0 1px rgba(7,17,49,.55); background: rgba(255,255,255,.8); }
+.hero__arrow { position: absolute; top: calc(50% - 4px); transform: translateY(-50%); width: 42px; height: 42px; padding: 0 0 4px; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--navy); font-size: 1.8rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px -6px rgba(0,0,0,.5); }
+.hero__arrow:hover { background: var(--yellow); }
+.hero__arrow--prev { left: 10px; }
+.hero__arrow--next { right: 10px; }
+@media (max-width: 960px) { .hero__photo .hero__track img { aspect-ratio: 16 / 11; } }

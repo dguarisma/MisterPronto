@@ -316,11 +316,6 @@
               "type": "text"
             },
             {
-              "name": "foto",
-              "label": "Foto grande",
-              "type": "image"
-            },
-            {
               "name": "tarjetas",
               "label": "Cuatro tarjetas",
               "type": "object",
@@ -343,6 +338,30 @@
                 {
                   "name": "marcas",
                   "label": "Tarjeta 4",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "fotos",
+              "label": "Fotos del slider",
+              "type": "object",
+              "list": {
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{texto_foto}"
+                }
+              },
+              "fields": [
+                {
+                  "name": "foto",
+                  "label": "Foto",
+                  "type": "image",
+                  "required": true
+                },
+                {
+                  "name": "texto_foto",
+                  "label": "Qué se ve en la foto (para Google)",
                   "type": "string"
                 }
               ]
@@ -636,6 +655,891 @@
               "required": true
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "textos",
+      "label": "Textos del sitio",
+      "type": "file",
+      "path": "data/textos.json",
+      "fields": [
+        {
+          "name": "encabezado",
+          "label": "Encabezado y menú",
+          "type": "object",
+          "fields": [
+            {
+              "name": "saltar_al_contenido",
+              "label": "Saltar al contenido",
+              "type": "string"
+            },
+            {
+              "name": "ver_ofertas",
+              "label": "Ver ofertas →",
+              "type": "string"
+            },
+            {
+              "name": "soluciones_de",
+              "label": "Soluciones de",
+              "type": "string"
+            },
+            {
+              "name": "climatizacion",
+              "label": "climatización",
+              "type": "string"
+            },
+            {
+              "name": "la_forma_mas_rapida",
+              "label": "La forma más rápida de climatizar tu espacio",
+              "type": "string"
+            },
+            {
+              "name": "inicio",
+              "label": "Inicio",
+              "type": "string"
+            },
+            {
+              "name": "nosotros",
+              "label": "Nosotros",
+              "type": "string"
+            },
+            {
+              "name": "productos",
+              "label": "Productos",
+              "type": "string"
+            },
+            {
+              "name": "promociones_del_mes",
+              "label": "Promociones del mes",
+              "type": "string"
+            },
+            {
+              "name": "aires_acondicionados",
+              "label": "Aires acondicionados",
+              "type": "string"
+            },
+            {
+              "name": "materiales_y_accesorios",
+              "label": "Materiales y accesorios",
+              "type": "string"
+            },
+            {
+              "name": "servicios",
+              "label": "Servicios",
+              "type": "string"
+            },
+            {
+              "name": "calculadora_btu",
+              "label": "Calculadora BTU",
+              "type": "string"
+            },
+            {
+              "name": "exportacion_al_caribe",
+              "label": "Exportación al Caribe",
+              "type": "string"
+            },
+            {
+              "name": "preguntas_frecuentes",
+              "label": "Preguntas frecuentes",
+              "type": "string"
+            },
+            {
+              "name": "contacto",
+              "label": "Contacto",
+              "type": "string"
+            },
+            {
+              "name": "hola_mr_pronto_quiero",
+              "label": "Hola Mr. Pronto, quiero una cotización.",
+              "type": "string"
+            },
+            {
+              "name": "cotizar_por_whatsapp",
+              "label": "Cotizar por WhatsApp",
+              "type": "string"
+            },
+            {
+              "name": "mi_cotizacion",
+              "label": "Mi cotización",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "portada",
+          "label": "Portada",
+          "type": "object",
+          "fields": [
+            {
+              "name": "en_la_chorrera_panama",
+              "label": "en La Chorrera, Panamá",
+              "type": "string"
+            },
+            {
+              "name": "hola_mr_pronto_quiero",
+              "label": "Hola Mr. Pronto, quiero cotizar un aire acondicionado.",
+              "type": "string"
+            },
+            {
+              "name": "cotizar_por_whatsapp",
+              "label": "Cotizar por WhatsApp",
+              "type": "string"
+            },
+            {
+              "name": "ver_productos",
+              "label": "Ver productos",
+              "type": "string"
+            },
+            {
+              "name": "hola_mr_pronto_necesito",
+              "label": "Hola Mr. Pronto, necesito asesoría y soporte técnico.",
+              "type": "string"
+            },
+            {
+              "name": "hola_mr_pronto_quiero_2",
+              "label": "Hola Mr. Pronto, quiero información sobre entregas.",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "promociones",
+          "label": "Promociones",
+          "type": "object",
+          "fields": [
+            {
+              "name": "ofertas_por_tiempo_limitado",
+              "label": "Ofertas por tiempo limitado",
+              "type": "string"
+            },
+            {
+              "name": "promociones_del_mes",
+              "label": "Promociones del mes",
+              "type": "string"
+            },
+            {
+              "name": "vea_nuestras_promociones_escribiendonos",
+              "label": "Vea nuestras promociones escribiéndonos por WhatsApp.",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "marcas",
+          "label": "Marcas",
+          "type": "object",
+          "fields": [
+            {
+              "name": "marcas_que_distribuimos",
+              "label": "Marcas que distribuimos",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "equipos",
+          "label": "Aires acondicionados",
+          "type": "object",
+          "fields": [
+            {
+              "name": "portafolio_de_productos",
+              "label": "Portafolio de productos",
+              "type": "string"
+            },
+            {
+              "name": "aires_acondicionados",
+              "label": "Aires acondicionados",
+              "type": "string"
+            },
+            {
+              "name": "desde_un_cuarto_hasta",
+              "label": "Desde un cuarto hasta un edificio completo. Te ayudamos a…",
+              "type": "text"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "materiales",
+          "label": "Materiales",
+          "type": "object",
+          "fields": [
+            {
+              "name": "para_instaladores_y_contratistas",
+              "label": "Para instaladores y contratistas",
+              "type": "string"
+            },
+            {
+              "name": "materiales_de_aire_acondicionado",
+              "label": "Materiales de aire acondicionado y refrigeración",
+              "type": "string"
+            },
+            {
+              "name": "todo_lo_que_tu",
+              "label": "Todo lo que tu instalación necesita, en stock y listo par…",
+              "type": "text"
+            },
+            {
+              "name": "hola_mr_pronto_quiero",
+              "label": "Hola Mr. Pronto, quiero cotizar materiales de refrigeraci…",
+              "type": "text"
+            },
+            {
+              "name": "enviar_mi_lista_de",
+              "label": "Enviar mi lista de materiales",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "beneficios",
+          "label": "Beneficios",
+          "type": "object",
+          "fields": [
+            {
+              "name": "productos_de_calidad",
+              "label": "Productos de calidad",
+              "type": "string"
+            },
+            {
+              "name": "marcas_reconocidas_y_materiales",
+              "label": "Marcas reconocidas y materiales certificados.",
+              "type": "string"
+            },
+            {
+              "name": "amplio_inventario",
+              "label": "Amplio inventario",
+              "type": "string"
+            },
+            {
+              "name": "equipos_y_materiales_disponibles",
+              "label": "Equipos y materiales disponibles al momento.",
+              "type": "string"
+            },
+            {
+              "name": "suministro_agil",
+              "label": "Suministro ágil",
+              "type": "string"
+            },
+            {
+              "name": "despachamos_rapido_para_que",
+              "label": "Despachamos rápido para que tu obra no se detenga.",
+              "type": "string"
+            },
+            {
+              "name": "asesoria_tecnica",
+              "label": "Asesoría técnica",
+              "type": "string"
+            },
+            {
+              "name": "te_ayudamos_a_calcular",
+              "label": "Te ayudamos a calcular y elegir sin costo.",
+              "type": "string"
+            },
+            {
+              "name": "despacho_local_e_internacional",
+              "label": "Despacho local e internacional",
+              "type": "string"
+            },
+            {
+              "name": "panama_oeste_todo_el",
+              "label": "Panamá Oeste, todo el país y exportación.",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "calculadora",
+          "label": "Calculadora BTU",
+          "type": "object",
+          "fields": [
+            {
+              "name": "herramienta_gratuita",
+              "label": "Herramienta gratuita",
+              "type": "string"
+            },
+            {
+              "name": "cuantos_btu_necesita_tu",
+              "label": "¿Cuántos BTU necesita tu espacio?",
+              "type": "string"
+            },
+            {
+              "name": "obten_una_estimacion_en",
+              "label": "Obtén una estimación en segundos para el clima de Panamá.…",
+              "type": "text"
+            },
+            {
+              "name": "evita_equipos_pequenos_que",
+              "label": "Evita equipos pequeños que no enfrían",
+              "type": "string"
+            },
+            {
+              "name": "evita_pagar_de_mas",
+              "label": "Evita pagar de más por equipos sobredimensionados",
+              "type": "string"
+            },
+            {
+              "name": "ahorra_energia_con_la",
+              "label": "Ahorra energía con la capacidad correcta",
+              "type": "string"
+            },
+            {
+              "name": "area_del_espacio_m2",
+              "label": "Área del espacio (m²)",
+              "type": "string"
+            },
+            {
+              "name": "personas_que_ocupan_el",
+              "label": "Personas que ocupan el espacio",
+              "type": "string"
+            },
+            {
+              "name": "exposicion_al_sol",
+              "label": "Exposición al sol",
+              "type": "string"
+            },
+            {
+              "name": "poca_sombra_la_mayor",
+              "label": "Poca (sombra la mayor parte del día)",
+              "type": "string"
+            },
+            {
+              "name": "normal",
+              "label": "Normal",
+              "type": "string"
+            },
+            {
+              "name": "mucha_sol_directo_techo",
+              "label": "Mucha (sol directo, techo de zinc o ventanales)",
+              "type": "string"
+            },
+            {
+              "name": "es_cocina_o_tiene",
+              "label": "Es cocina o tiene equipos que generan calor",
+              "type": "string"
+            },
+            {
+              "name": "capacidad_recomendada",
+              "label": "Capacidad recomendada",
+              "type": "string"
+            },
+            {
+              "name": "cotizar_este_equipo",
+              "label": "Cotizar este equipo",
+              "type": "string"
+            },
+            {
+              "name": "valor_orientativo_la_capacidad",
+              "label": "Valor orientativo. La capacidad final la confirma nuestro…",
+              "type": "text"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "nosotros",
+          "label": "Nosotros",
+          "type": "object",
+          "fields": [
+            {
+              "name": "nosotros",
+              "label": "Nosotros",
+              "type": "string"
+            },
+            {
+              "name": "mision",
+              "label": "Misión",
+              "type": "string"
+            },
+            {
+              "name": "vision",
+              "label": "Visión",
+              "type": "string"
+            },
+            {
+              "name": "personalidad",
+              "label": "Personalidad",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "frase",
+          "label": "Franja amarilla",
+          "type": "object",
+          "fields": [
+            {
+              "name": "hola_mr_pronto_que",
+              "label": "Hola Mr. Pronto, ¿qué equipo me recomiendan para mi espacio?",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "caribe",
+          "label": "Caribe",
+          "type": "object",
+          "fields": [
+            {
+              "name": "ilustracion_de_ruta_de",
+              "label": "Ilustración de ruta de envío marítimo y aéreo desde Panam…",
+              "type": "text"
+            },
+            {
+              "name": "exportacion",
+              "label": "Exportación",
+              "type": "string"
+            },
+            {
+              "name": "hola_mr_pronto_quiero",
+              "label": "Hola Mr. Pronto, quiero cotizar un envío al Caribe. Isla/…",
+              "type": "text"
+            },
+            {
+              "name": "cotizar_envio_al_caribe",
+              "label": "Cotizar envío al Caribe",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "preguntas",
+          "label": "Preguntas frecuentes",
+          "type": "object",
+          "fields": [
+            {
+              "name": "resolvemos_tus_dudas",
+              "label": "Resolvemos tus dudas",
+              "type": "string"
+            },
+            {
+              "name": "preguntas_frecuentes",
+              "label": "Preguntas frecuentes",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "contacto",
+          "label": "Contacto y formulario",
+          "type": "object",
+          "fields": [
+            {
+              "name": "hablemos",
+              "label": "Hablemos",
+              "type": "string"
+            },
+            {
+              "name": "solicita_tu_cotizacion_hoy",
+              "label": "Solicita tu cotización hoy",
+              "type": "string"
+            },
+            {
+              "name": "respondemos_rapido_por_whatsapp",
+              "label": "Respondemos rápido por WhatsApp. También puedes visitarno…",
+              "type": "text"
+            },
+            {
+              "name": "fachada_del_local_de",
+              "label": "Fachada del local de Mr. Pronto, soluciones de climatización",
+              "type": "string"
+            },
+            {
+              "name": "formulario_de_cotizacion",
+              "label": "Formulario de cotización",
+              "type": "string"
+            },
+            {
+              "name": "al_enviar_se_abrira",
+              "label": "Al enviar se abrirá WhatsApp con tu mensaje listo.",
+              "type": "string"
+            },
+            {
+              "name": "nombre",
+              "label": "Nombre *",
+              "type": "string"
+            },
+            {
+              "name": "me_interesa",
+              "label": "Me interesa *",
+              "type": "string"
+            },
+            {
+              "name": "seleccione",
+              "label": "Seleccione…",
+              "type": "string"
+            },
+            {
+              "name": "asesoria_tecnica",
+              "label": "Asesoría técnica",
+              "type": "string"
+            },
+            {
+              "name": "marca_preferida",
+              "label": "Marca preferida",
+              "type": "string"
+            },
+            {
+              "name": "sin_preferencia",
+              "label": "Sin preferencia",
+              "type": "string"
+            },
+            {
+              "name": "tipo_de_proyecto",
+              "label": "Tipo de proyecto",
+              "type": "string"
+            },
+            {
+              "name": "residencial",
+              "label": "Residencial",
+              "type": "string"
+            },
+            {
+              "name": "comercial",
+              "label": "Comercial",
+              "type": "string"
+            },
+            {
+              "name": "industrial",
+              "label": "Industrial",
+              "type": "string"
+            },
+            {
+              "name": "soy_instalador_contratista",
+              "label": "Soy instalador / contratista",
+              "type": "string"
+            },
+            {
+              "name": "detalles_capacidad_cantidades_ubicacion",
+              "label": "Detalles (capacidad, cantidades, ubicación)",
+              "type": "string"
+            },
+            {
+              "name": "por_favor_indica_tu",
+              "label": "Por favor indica tu nombre y qué producto te interesa.",
+              "type": "string"
+            },
+            {
+              "name": "enviar_por_whatsapp",
+              "label": "Enviar por WhatsApp",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "pie",
+          "label": "Pie de página",
+          "type": "object",
+          "fields": [
+            {
+              "name": "mr_pronto",
+              "label": "Mr. Pronto",
+              "type": "string"
+            },
+            {
+              "name": "la_forma_mas_rapida",
+              "label": "La forma más rápida de climatizar tu espacio.",
+              "type": "string"
+            },
+            {
+              "name": "instagram",
+              "label": "Instagram @",
+              "type": "string"
+            },
+            {
+              "name": "productos",
+              "label": "Productos",
+              "type": "string"
+            },
+            {
+              "name": "aires_acondicionados",
+              "label": "Aires acondicionados",
+              "type": "string"
+            },
+            {
+              "name": "materiales_de_refrigeracion",
+              "label": "Materiales de refrigeración",
+              "type": "string"
+            },
+            {
+              "name": "calculadora_btu",
+              "label": "Calculadora BTU",
+              "type": "string"
+            },
+            {
+              "name": "preguntas_frecuentes",
+              "label": "Preguntas frecuentes",
+              "type": "string"
+            },
+            {
+              "name": "visitanos",
+              "label": "Visítanos",
+              "type": "string"
+            },
+            {
+              "name": "mr_pronto_s_a",
+              "label": "Mr. Pronto, S.A. Todos los derechos reservados.",
+              "type": "string"
+            },
+            {
+              "name": "son_marcas_registradas_de",
+              "label": "son marcas registradas de sus respectivos propietarios. L…",
+              "type": "text"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "cotizacion",
+          "label": "Mi cotización",
+          "type": "object",
+          "fields": [
+            {
+              "name": "mi_cotizacion",
+              "label": "Mi cotización",
+              "type": "string"
+            },
+            {
+              "name": "aun_no_has_agregado",
+              "label": "Aún no has agregado productos. Use los botones “Agregar” …",
+              "type": "text"
+            },
+            {
+              "name": "enviar_cotizacion_por_whatsapp",
+              "label": "Enviar cotización por WhatsApp",
+              "type": "string"
+            },
+            {
+              "name": "vaciar_lista",
+              "label": "Vaciar lista",
+              "type": "string"
+            },
+            {
+              "name": "hola_mr_pronto_quiero",
+              "label": "Hola Mr. Pronto, quiero información.",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "generales",
+          "label": "Botones y otros",
+          "type": "object",
+          "fields": [
+            {
+              "name": "agregar_a_cotizacion",
+              "label": "Agregar a cotizacion",
+              "type": "string"
+            },
+            {
+              "name": "agregar",
+              "label": "Agregar",
+              "type": "string"
+            },
+            {
+              "name": "pedir_asesoria",
+              "label": "Pedir asesoria",
+              "type": "string"
+            },
+            {
+              "name": "mensaje_asesoria",
+              "label": "Mensaje asesoria",
+              "type": "text"
+            },
+            {
+              "name": "grupo_equipos",
+              "label": "Grupo equipos",
+              "type": "string"
+            },
+            {
+              "name": "grupo_materiales",
+              "label": "Grupo materiales",
+              "type": "string"
+            },
+            {
+              "name": "lunes_a_viernes",
+              "label": "Lunes a viernes",
+              "type": "string"
+            },
+            {
+              "name": "sabado",
+              "label": "Sabado",
+              "type": "string"
+            },
+            {
+              "name": "eslogan_google",
+              "label": "Eslogan google",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
+        },
+        {
+          "name": "mensajes",
+          "label": "Ofertas, avisos y mensajes de WhatsApp",
+          "type": "object",
+          "fields": [
+            {
+              "name": "mensaje_general",
+              "label": "Mensaje general",
+              "type": "string"
+            },
+            {
+              "name": "pocas_unidades",
+              "label": "Pocas unidades",
+              "type": "string"
+            },
+            {
+              "name": "disponible",
+              "label": "Disponible",
+              "type": "string"
+            },
+            {
+              "name": "agotado",
+              "label": "Agotado",
+              "type": "string"
+            },
+            {
+              "name": "precio_consultar",
+              "label": "Precio consultar",
+              "type": "string"
+            },
+            {
+              "name": "oferta_agregar",
+              "label": "Oferta agregar",
+              "type": "string"
+            },
+            {
+              "name": "final_titulo",
+              "label": "Final titulo",
+              "type": "string"
+            },
+            {
+              "name": "final_texto",
+              "label": "Final texto",
+              "type": "text"
+            },
+            {
+              "name": "final_boton",
+              "label": "Final boton",
+              "type": "string"
+            },
+            {
+              "name": "final_mensaje",
+              "label": "Final mensaje",
+              "type": "text"
+            },
+            {
+              "name": "aviso_agregado",
+              "label": "Aviso agregado",
+              "type": "string"
+            },
+            {
+              "name": "cotizacion_saludo",
+              "label": "Cotizacion saludo",
+              "type": "string"
+            },
+            {
+              "name": "cotizacion_datos",
+              "label": "Cotizacion datos",
+              "type": "text"
+            },
+            {
+              "name": "calc_estimado",
+              "label": "Calc estimado",
+              "type": "string"
+            },
+            {
+              "name": "calc_sin_area",
+              "label": "Calc sin area",
+              "type": "string"
+            },
+            {
+              "name": "calc_grande",
+              "label": "Calc grande",
+              "type": "string"
+            },
+            {
+              "name": "calc_mensaje",
+              "label": "Calc mensaje",
+              "type": "text",
+              "description": "No cambie las palabras entre llaves { }: ahí va el dato del cliente."
+            },
+            {
+              "name": "form_saludo",
+              "label": "Form saludo",
+              "type": "string",
+              "description": "No cambie las palabras entre llaves { }: ahí va el dato del cliente."
+            },
+            {
+              "name": "form_interes",
+              "label": "Form interes",
+              "type": "string"
+            },
+            {
+              "name": "form_marca",
+              "label": "Form marca",
+              "type": "string"
+            },
+            {
+              "name": "form_proyecto",
+              "label": "Form proyecto",
+              "type": "string"
+            },
+            {
+              "name": "form_detalles",
+              "label": "Form detalles",
+              "type": "string"
+            }
+          ],
+          "collapsible": {
+            "collapsed": true
+          }
         }
       ]
     }

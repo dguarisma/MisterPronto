@@ -25,13 +25,34 @@
     "titulo_destacado": "de climatizar tu espacio",
     "cinta": "Calidad y disponibilidad inmediata",
     "texto": "Más que vender equipos, te ayudamos a encontrar la solución ideal.",
-    "foto": "assets/img/marca/equipo-piso-techo.webp",
     "tarjetas": {
       "equipos": "Aires acondicionados comerciales",
       "asesoria": "Asesoría, ingeniería y soporte técnico",
       "entrega": "Entrega rápida y segura",
       "marcas": "Múltiples marcas"
-    }
+    },
+    "fotos": [
+      {
+        "foto": "assets/img/marca/equipo-piso-techo.webp",
+        "texto_foto": "Aire acondicionado piso-techo sobre el fondo de velocidad de Mr. Pronto"
+      },
+      {
+        "foto": "assets/img/marca/equipo-split.webp",
+        "texto_foto": "Aire acondicionado split de pared"
+      },
+      {
+        "foto": "assets/img/marca/equipo-cassette.webp",
+        "texto_foto": "Aire acondicionado tipo cassette en el techo"
+      },
+      {
+        "foto": "assets/img/marca/equipo-condensadora.webp",
+        "texto_foto": "Unidad exterior de aire acondicionado en una azotea"
+      },
+      {
+        "foto": "assets/img/marca/ambiente-sala.webp",
+        "texto_foto": "Persona descansando en una sala climatizada"
+      }
+    ]
   },
   "equipos": {
     "titulo": "Aires acondicionados",

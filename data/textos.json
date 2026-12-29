@@ -1,0 +1,177 @@
+{
+  "encabezado": {
+    "saltar_al_contenido": "Saltar al contenido",
+    "ver_ofertas": "Ver ofertas →",
+    "soluciones_de": "Soluciones de",
+    "climatizacion": "climatización",
+    "la_forma_mas_rapida": "La forma más rápida de climatizar tu espacio",
+    "inicio": "Inicio",
+    "nosotros": "Nosotros",
+    "productos": "Productos",
+    "promociones_del_mes": "Promociones del mes",
+    "aires_acondicionados": "Aires acondicionados",
+    "materiales_y_accesorios": "Materiales y accesorios",
+    "servicios": "Servicios",
+    "calculadora_btu": "Calculadora BTU",
+    "exportacion_al_caribe": "Exportación al Caribe",
+    "preguntas_frecuentes": "Preguntas frecuentes",
+    "contacto": "Contacto",
+    "hola_mr_pronto_quiero": "Hola Mr. Pronto, quiero una cotización.",
+    "cotizar_por_whatsapp": "Cotizar por WhatsApp",
+    "mi_cotizacion": "Mi cotización"
+  },
+  "portada": {
+    "en_la_chorrera_panama": "en La Chorrera, Panamá",
+    "hola_mr_pronto_quiero": "Hola Mr. Pronto, quiero cotizar un aire acondicionado.",
+    "cotizar_por_whatsapp": "Cotizar por WhatsApp",
+    "ver_productos": "Ver productos",
+    "hola_mr_pronto_necesito": "Hola Mr. Pronto, necesito asesoría y soporte técnico.",
+    "hola_mr_pronto_quiero_2": "Hola Mr. Pronto, quiero información sobre entregas."
+  },
+  "promociones": {
+    "ofertas_por_tiempo_limitado": "Ofertas por tiempo limitado",
+    "promociones_del_mes": "Promociones del mes",
+    "vea_nuestras_promociones_escribiendonos": "Vea nuestras promociones escribiéndonos por WhatsApp."
+  },
+  "marcas": {
+    "marcas_que_distribuimos": "Marcas que distribuimos"
+  },
+  "equipos": {
+    "portafolio_de_productos": "Portafolio de productos",
+    "aires_acondicionados": "Aires acondicionados",
+    "desde_un_cuarto_hasta": "Desde un cuarto hasta un edificio completo. Te ayudamos a elegir la tecnología y la capacidad correcta."
+  },
+  "materiales": {
+    "para_instaladores_y_contratistas": "Para instaladores y contratistas",
+    "materiales_de_aire_acondicionado": "Materiales de aire acondicionado y refrigeración",
+    "todo_lo_que_tu": "Todo lo que tu instalación necesita, en stock y listo para despacho.",
+    "hola_mr_pronto_quiero": "Hola Mr. Pronto, quiero cotizar materiales de refrigeración. Lista:",
+    "enviar_mi_lista_de": "Enviar mi lista de materiales"
+  },
+  "beneficios": {
+    "productos_de_calidad": "Productos de calidad",
+    "marcas_reconocidas_y_materiales": "Marcas reconocidas y materiales certificados.",
+    "amplio_inventario": "Amplio inventario",
+    "equipos_y_materiales_disponibles": "Equipos y materiales disponibles al momento.",
+    "suministro_agil": "Suministro ágil",
+    "despachamos_rapido_para_que": "Despachamos rápido para que tu obra no se detenga.",
+    "asesoria_tecnica": "Asesoría técnica",
+    "te_ayudamos_a_calcular": "Te ayudamos a calcular y elegir sin costo.",
+    "despacho_local_e_internacional": "Despacho local e internacional",
+    "panama_oeste_todo_el": "Panamá Oeste, todo el país y exportación."
+  },
+  "calculadora": {
+    "herramienta_gratuita": "Herramienta gratuita",
+    "cuantos_btu_necesita_tu": "¿Cuántos BTU necesita tu espacio?",
+    "obten_una_estimacion_en": "Obtén una estimación en segundos para el clima de Panamá. Luego nuestro equipo te confirma la capacidad exacta y te envía tu cotización.",
+    "evita_equipos_pequenos_que": "Evita equipos pequeños que no enfrían",
+    "evita_pagar_de_mas": "Evita pagar de más por equipos sobredimensionados",
+    "ahorra_energia_con_la": "Ahorra energía con la capacidad correcta",
+    "area_del_espacio_m2": "Área del espacio (m²)",
+    "personas_que_ocupan_el": "Personas que ocupan el espacio",
+    "exposicion_al_sol": "Exposición al sol",
+    "poca_sombra_la_mayor": "Poca (sombra la mayor parte del día)",
+    "normal": "Normal",
+    "mucha_sol_directo_techo": "Mucha (sol directo, techo de zinc o ventanales)",
+    "es_cocina_o_tiene": "Es cocina o tiene equipos que generan calor",
+    "capacidad_recomendada": "Capacidad recomendada",
+    "cotizar_este_equipo": "Cotizar este equipo",
+    "valor_orientativo_la_capacidad": "Valor orientativo. La capacidad final la confirma nuestro asesor técnico."
+  },
+  "nosotros": {
+    "nosotros": "Nosotros",
+    "mision": "Misión",
+    "vision": "Visión",
+    "personalidad": "Personalidad"
+  },
+  "frase": {
+    "hola_mr_pronto_que": "Hola Mr. Pronto, ¿qué equipo me recomiendan para mi espacio?"
+  },
+  "caribe": {
+    "ilustracion_de_ruta_de": "Ilustración de ruta de envío marítimo y aéreo desde Panamá hacia las islas del Caribe",
+    "exportacion": "Exportación",
+    "hola_mr_pronto_quiero": "Hola Mr. Pronto, quiero cotizar un envío al Caribe. Isla/país:",
+    "cotizar_envio_al_caribe": "Cotizar envío al Caribe"
+  },
+  "preguntas": {
+    "resolvemos_tus_dudas": "Resolvemos tus dudas",
+    "preguntas_frecuentes": "Preguntas frecuentes"
+  },
+  "contacto": {
+    "hablemos": "Hablemos",
+    "solicita_tu_cotizacion_hoy": "Solicita tu cotización hoy",
+    "respondemos_rapido_por_whatsapp": "Respondemos rápido por WhatsApp. También puedes visitarnos en nuestro local.",
+    "fachada_del_local_de": "Fachada del local de Mr. Pronto, soluciones de climatización",
+    "formulario_de_cotizacion": "Formulario de cotización",
+    "al_enviar_se_abrira": "Al enviar se abrirá WhatsApp con tu mensaje listo.",
+    "nombre": "Nombre *",
+    "me_interesa": "Me interesa *",
+    "seleccione": "Seleccione…",
+    "asesoria_tecnica": "Asesoría técnica",
+    "marca_preferida": "Marca preferida",
+    "sin_preferencia": "Sin preferencia",
+    "tipo_de_proyecto": "Tipo de proyecto",
+    "residencial": "Residencial",
+    "comercial": "Comercial",
+    "industrial": "Industrial",
+    "soy_instalador_contratista": "Soy instalador / contratista",
+    "detalles_capacidad_cantidades_ubicacion": "Detalles (capacidad, cantidades, ubicación)",
+    "por_favor_indica_tu": "Por favor indica tu nombre y qué producto te interesa.",
+    "enviar_por_whatsapp": "Enviar por WhatsApp"
+  },
+  "pie": {
+    "mr_pronto": "Mr. Pronto",
+    "la_forma_mas_rapida": "La forma más rápida de climatizar tu espacio.",
+    "instagram": "Instagram @",
+    "productos": "Productos",
+    "aires_acondicionados": "Aires acondicionados",
+    "materiales_de_refrigeracion": "Materiales de refrigeración",
+    "calculadora_btu": "Calculadora BTU",
+    "preguntas_frecuentes": "Preguntas frecuentes",
+    "visitanos": "Visítanos",
+    "mr_pronto_s_a": "Mr. Pronto, S.A. Todos los derechos reservados.",
+    "son_marcas_registradas_de": "son marcas registradas de sus respectivos propietarios. Las ilustraciones y fotos son referenciales."
+  },
+  "cotizacion": {
+    "mi_cotizacion": "Mi cotización",
+    "aun_no_has_agregado": "Aún no has agregado productos. Use los botones “Agregar” de equipos, materiales u ofertas.",
+    "enviar_cotizacion_por_whatsapp": "Enviar cotización por WhatsApp",
+    "vaciar_lista": "Vaciar lista",
+    "hola_mr_pronto_quiero": "Hola Mr. Pronto, quiero información."
+  },
+  "generales": {
+    "agregar_a_cotizacion": "Agregar a cotización",
+    "agregar": "+ Agregar",
+    "pedir_asesoria": "Pedir asesoría",
+    "mensaje_asesoria": "Hola Mr. Pronto, necesito asesoría para elegir un aire acondicionado.",
+    "grupo_equipos": "Aires acondicionados",
+    "grupo_materiales": "Materiales",
+    "lunes_a_viernes": "Lunes a viernes",
+    "sabado": "Sábado",
+    "eslogan_google": "La forma más rápida de climatizar tu espacio"
+  },
+  "mensajes": {
+    "mensaje_general": "Hola Mr. Pronto, quiero información.",
+    "pocas_unidades": "¡Pocas unidades!",
+    "disponible": "Disponible",
+    "agotado": "Agotado",
+    "precio_consultar": "Precio especial · consúltanos",
+    "oferta_agregar": "+ Agregar a cotización",
+    "final_titulo": "¿No encuentras lo que buscas?",
+    "final_texto": "Cuéntanos qué espacio quieres enfriar y te ayudamos a encontrar la solución ideal.",
+    "final_boton": "Escríbenos",
+    "final_mensaje": "Hola Mr. Pronto, no encontré lo que busco en las promociones. Quiero enfriar:",
+    "aviso_agregado": "agregado a tu cotización",
+    "cotizacion_saludo": "Hola Mr. Pronto, quiero cotizar:",
+    "cotizacion_datos": "Nombre:\nUbicación (ciudad / país):",
+    "calc_estimado": "Estimado",
+    "calc_sin_area": "Ingresa el área en m²",
+    "calc_grande": "Proyecto grande: te recomendamos VRF, Rooftop o Chiller",
+    "calc_mensaje": "Hola Mr. Pronto, usé la calculadora de su web: espacio de {area} m², {personas} persona(s). Me recomienda {btu} BTU. ¿Me pueden cotizar?",
+    "form_saludo": "Hola Mr. Pronto, mi nombre es {nombre}.",
+    "form_interes": "Me interesa",
+    "form_marca": "Marca",
+    "form_proyecto": "Proyecto",
+    "form_detalles": "Detalles"
+  }
+}

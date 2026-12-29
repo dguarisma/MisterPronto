@@ -10,6 +10,10 @@ const CONFIG = {
 (function () {
   'use strict';
 
+  // Textos editables desde el panel (data/textos.json)
+  const TX = (window.SITIO && window.SITIO.textos) || {};
+  const tx = (k) => TX[k] || '';
+
   const waLink = (msg) =>
     `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 
@@ -84,12 +88,12 @@ const CONFIG = {
     carousel.addEventListener('touchstart', stop, { passive: true });
     start();
 
-    const STOCK = { pocas: '¡Pocas unidades!', disponible: 'Disponible', agotado: 'Agotado' };
+    const STOCK = { pocas: tx('pocas_unidades'), disponible: tx('disponible'), agotado: tx('agotado') };
     document.getElementById('promo-offers').innerHTML = (P.ofertas || []).map((o) => {
       const label = o.marca && o.marca !== 'Materiales' ? `${o.nombre} (${o.marca})` : o.nombre;
       const price = o.precio != null
         ? `<span class="offer__now">${money(o.precio)}</span>${o.precioAntes != null ? `<span class="offer__was">${money(o.precioAntes)}</span>` : ''}`
-        : '<span class="offer__ask">Precio especial · consúltanos</span>';
+        : `<span class="offer__ask">${esc(tx('precio_consultar'))}</span>`;
       const sold = o.stock === 'agotado';
       return `
         <article class="offer">
@@ -101,22 +105,52 @@ const CONFIG = {
           <div class="offer__price">${price}</div>
           <span class="offer__stock offer__stock--${esc(o.stock || 'disponible')}">${STOCK[o.stock] || STOCK.disponible}</span>
           <button class="btn btn--primary js-quote" type="button" data-product="${esc(label)}"${sold ? ' disabled' : ''}>
-            ${sold ? 'Agotado' : '+ Agregar a cotización'}
+            ${esc(sold ? tx('agotado') : tx('oferta_agregar'))}
           </button>
         </article>`;
     }).join('') + `
       <article class="offer offer--ask-card">
-        <h3>¿No encuentras lo que buscas?</h3>
-        <p>Cuéntanos qué espacio quieres enfriar y te ayudamos a encontrar la solución ideal.</p>
-        <a class="btn js-wa" data-msg="Hola Mr. Pronto, no encontré lo que busco en las promociones. Quiero enfriar:" href="#contacto">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> Escríbenos
+        <h3>${esc(tx('final_titulo'))}</h3>
+        <p>${esc(tx('final_texto'))}</p>
+        <a class="btn js-wa" data-msg="${esc(tx('final_mensaje'))}" href="#contacto">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> ${esc(tx('final_boton'))}
         </a>
       </article>`;
   }
 
+  /* Slider de fotos del inicio */
+  const hTrack = document.querySelector('.hero__track');
+  const hDots = document.querySelector('.hero__dots');
+  if (hTrack && hDots && hDots.children.length > 1) {
+    const total = hDots.children.length;
+    const index = () => Math.round(hTrack.scrollLeft / hTrack.clientWidth);
+    const show = (i) => hTrack.scrollTo({ left: hTrack.clientWidth * ((i + total) % total) });
+    hTrack.addEventListener('scroll', () => {
+      [...hDots.children].forEach((d, k) => d.toggleAttribute('aria-current', k === index()));
+    }, { passive: true });
+    let timer = null;
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => {
+      if (!timer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        timer = setInterval(() => show(index() + 1), 4500);
+      }
+    };
+    hDots.addEventListener('click', (e) => {
+      const i = [...hDots.children].indexOf(e.target);
+      if (i >= 0) { show(i); stop(); start(); }
+    });
+    const box = hTrack.parentElement;
+    box.querySelectorAll('.hero__arrow').forEach((b) => b.addEventListener('click', () => {
+      show(index() + (b.classList.contains('hero__arrow--next') ? 1 : -1));
+      stop(); start();
+    }));
+    hTrack.addEventListener('touchstart', stop, { passive: true });
+    start();
+  }
+
   /* Enlaces de WhatsApp (data-msg) */
   document.querySelectorAll('.js-wa').forEach((el) => {
-    el.href = waLink(el.dataset.msg || 'Hola Mr. Pronto, quiero información.');
+    el.href = waLink(el.dataset.msg || tx('mensaje_general'));
     el.target = '_blank';
     el.rel = 'noopener';
   });
@@ -172,7 +206,7 @@ const CONFIG = {
     if (found) found.qty += 1; else items.push({ name, qty: 1 });
     save(); render();
     cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump');
-    toast(`✓ ${name} agregado a tu cotización`);
+    toast(`✓ ${name} ${tx('aviso_agregado')}`);
   };
 
   document.addEventListener('click', (e) => {
@@ -196,7 +230,7 @@ const CONFIG = {
   document.getElementById('cart-send').addEventListener('click', () => {
     if (!items.length) return;
     const lines = items.map((it) => `• ${it.qty} x ${it.name}`);
-    openWa(`Hola Mr. Pronto, quiero cotizar:\n${lines.join('\n')}\n\nNombre:\nUbicación (ciudad / país):`);
+    openWa(`${tx('cotizacion_saludo')}\n${lines.join('\n')}\n\n${tx('cotizacion_datos')}`);
   });
   render();
 
@@ -296,18 +330,18 @@ const CONFIG = {
     const noteEl = document.getElementById('btu-note');
     if (!area) {
       valueEl.textContent = '—';
-      noteEl.textContent = 'Ingresa el área en m²';
+      noteEl.textContent = tx('calc_sin_area');
       return;
     }
     const fit = SIZES.find((s) => s >= btu);
     if (fit) {
       recommended = fit;
       valueEl.textContent = `${fmt(fit)} BTU`;
-      noteEl.textContent = `Estimado: ${fmt(btu)} BTU · ${(fit / 12000).toFixed(1).replace('.0', '')} TR`;
+      noteEl.textContent = `${tx('calc_estimado')}: ${fmt(btu)} BTU · ${(fit / 12000).toFixed(1).replace('.0', '')} TR`;
     } else {
       recommended = btu;
       valueEl.textContent = `${fmt(btu)} BTU`;
-      noteEl.textContent = 'Proyecto grande: te recomendamos VRF, Rooftop o Chiller';
+      noteEl.textContent = tx('calc_grande');
     }
   }
   f.addEventListener('input', calcBtu);
@@ -315,8 +349,8 @@ const CONFIG = {
   calcBtu();
 
   document.getElementById('btu-quote').addEventListener('click', () => {
-    const msg = `Hola Mr. Pronto, usé la calculadora de su web: espacio de ${f.area.value} m², ` +
-      `${f.personas.value} persona(s). Me recomienda ${fmt(recommended)} BTU. ¿Me pueden cotizar?`;
+    const msg = tx('calc_mensaje').replace('{area}', f.area.value)
+      .replace('{personas}', f.personas.value).replace('{btu}', fmt(recommended));
     openWa(msg);
   });
 
@@ -332,12 +366,12 @@ const CONFIG = {
     if (!name || !tipo) { err.hidden = false; (name ? q.tipo : q.nombre).focus(); return; }
     err.hidden = true;
     const lines = [
-      `Hola Mr. Pronto, mi nombre es ${name}.`,
-      `Me interesa: ${tipo}`,
-      `Marca: ${q.marca.value}`,
-      `Proyecto: ${q.segmento.value}`,
+      tx('form_saludo').replace('{nombre}', () => name),
+      `${tx('form_interes')}: ${tipo}`,
+      `${tx('form_marca')}: ${q.marca.value}`,
+      `${tx('form_proyecto')}: ${q.segmento.value}`,
     ];
-    if (q.detalle.value.trim()) lines.push(`Detalles: ${q.detalle.value.trim()}`);
+    if (q.detalle.value.trim()) lines.push(`${tx('form_detalles')}: ${q.detalle.value.trim()}`);
     openWa(lines.join('\n'));
   });
 
