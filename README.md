@@ -19,8 +19,8 @@ Use "Buscar y reemplazar en todos los archivos" de su editor (por ejemplo VS Cod
 
 | Buscar | Reemplazar por | Dónde |
 |---|---|---|
-| `50760000000` | número real de WhatsApp (507 + número, solo dígitos) | `main.js`, `index.html` |
-| `6000-0000` | teléfono real (formato visible) | `index.html` |
+| `50761567802` | número de WhatsApp (si cambia) (507 + número, solo dígitos) | `main.js`, `index.html` |
+| `6156-7802` | teléfono real (formato visible) | `index.html` |
 | `https://dguarisma.github.io/MisterPronto/` | dominio propio cuando lo tenga (dirección temporal de GitHub Pages) | `index.html`, `robots.txt`, `sitemap.xml` |
 | `mrpronto.com.pa` | correo y web visibles en el encabezado | `index.html` |
 

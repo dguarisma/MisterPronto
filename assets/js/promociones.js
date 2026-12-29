@@ -6,8 +6,8 @@
    • precio / precioAntes: escriba números (ej. 499) o null si
      prefiere mostrar "Precio especial, consúltenos".
    • stock: 'pocas' | 'disponible' | 'agotado'
-   • imagen: archivo dentro de assets/img/ilustraciones/
-     (o una foto propia en assets/img/)
+   • imagen: archivo de assets/img/ilustraciones/, o una ruta
+     completa (ej. 'assets/img/marca/equipo-cassette.webp')
    • alt: descripción de la imagen para Google y lectores de
      pantalla (qué se ve en ella, en una frase corta)
    • color del banner: 'navy' | 'naranja' | 'azul'
@@ -24,18 +24,18 @@ window.PROMOCIONES = {
   banners: [
     {
       etiqueta: 'Promo del mes',
-      titulo: 'Mini Split Inverter con precio especial',
-      texto: 'Equipos LG, Hisense y Royal de 9,000 a 24,000 BTU. Frescura y ahorro de energía para su hogar u oficina.',
+      titulo: 'La forma más rápida de climatizar tu espacio',
+      texto: 'Equipos LG, Hisense y Royal de 9,000 a 24,000 BTU. Frescura y ahorro de energía para tu hogar u oficina.',
       boton: 'Quiero esta promo',
       mensaje: 'Hola Mr. Pronto, me interesa la promoción de Mini Split Inverter de este mes.',
-      imagen: 'mini-split.svg',
-      alt: 'Aire acondicionado Mini Split Inverter con unidad interior y condensadora',
+      imagen: 'assets/img/marca/equipo-split.webp',
+      alt: 'Unidad interior de aire acondicionado split de pared',
       color: 'navy',
     },
     {
       etiqueta: 'Combo instalador',
-      titulo: 'Todo para su instalación en un solo pedido',
-      texto: 'Tubería de cobre, aislante, soportería y refrigerante. Pida su combo completo y ahorre tiempo en obra.',
+      titulo: 'Todo para tu instalación en un solo pedido',
+      texto: 'Tubería de cobre, aislante, soportería y refrigerante. Pide tu combo completo y ahorra tiempo en obra.',
       boton: 'Cotizar combo',
       mensaje: 'Hola Mr. Pronto, quiero cotizar el combo instalador (cobre + aislante + soportería + refrigerante).',
       imagen: 'tuberia-cobre.svg',

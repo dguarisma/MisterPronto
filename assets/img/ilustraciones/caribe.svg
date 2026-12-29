@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img">
   <defs>
     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc3ee"/><stop offset="1" stop-color="#1f86c9"/></linearGradient>
-    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123f8a"/><stop offset="1" stop-color="#0b2f6b"/></linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#183d85"/><stop offset="1" stop-color="#071131"/></linearGradient>
   </defs>
   <rect x="10" y="10" width="460" height="300" rx="28" fill="url(#sea)"/>
   <g fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round">
@@ -19,7 +19,7 @@
   <g fill="#3aa76d"><circle cx="110" cy="114" r="6"/><circle cx="124" cy="112" r="5"/><circle cx="244" cy="96" r="5"/><circle cx="338" cy="120" r="5"/></g>
   <!-- Tierra firme (Panamá, genérica) -->
   <path d="M10 268 q60 -26 120 -8 q40 12 70 -4 q24 -12 40 6 l0 48 H10Z" fill="#f4e3b5" stroke="#e2c47f" stroke-width="2"/>
-  <g transform="translate(150 266)"><circle r="16" fill="#fff"/><circle r="11" fill="#f7931e"/><circle r="4" fill="#fff"/></g>
+  <g transform="translate(150 266)"><circle r="16" fill="#fff"/><circle r="11" fill="#e49c24"/><circle r="4" fill="#fff"/></g>
   <!-- Ruta -->
   <path d="M160 250 C200 200 250 200 290 170 S380 150 410 160" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
   <path d="M290 170 C330 190 360 210 388 226" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
@@ -27,9 +27,9 @@
   <!-- Barco portacontenedores -->
   <g transform="translate(222 182)">
     <path d="M0 26 H90 L80 44 H10 Z" fill="url(#hull)"/>
-    <rect x="62" y="6" width="16" height="20" fill="#fff"/><rect x="66" y="10" width="8" height="4" fill="#4fa3e3"/>
-    <rect x="8" y="14" width="16" height="12" fill="#f7931e"/><rect x="25" y="14" width="16" height="12" fill="#e8491d"/><rect x="42" y="14" width="16" height="12" fill="#4fa3e3"/>
-    <rect x="16" y="2" width="16" height="12" fill="#4fa3e3"/><rect x="33" y="2" width="16" height="12" fill="#f7931e"/>
+    <rect x="62" y="6" width="16" height="20" fill="#fff"/><rect x="66" y="10" width="8" height="4" fill="#7b85b8"/>
+    <rect x="8" y="14" width="16" height="12" fill="#e49c24"/><rect x="25" y="14" width="16" height="12" fill="#183d85"/><rect x="42" y="14" width="16" height="12" fill="#7b85b8"/>
+    <rect x="16" y="2" width="16" height="12" fill="#7b85b8"/><rect x="33" y="2" width="16" height="12" fill="#e49c24"/>
     <path d="M-6 48 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
   </g>
   <!-- Avión -->

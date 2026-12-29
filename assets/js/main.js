@@ -5,7 +5,7 @@
 /* ---------- EDITAR AQUÍ ----------
    whatsapp: número con código de país, solo dígitos (507 = Panamá) */
 const CONFIG = {
-  whatsapp: '50760000000',
+  whatsapp: '50761567802',
 };
 
 (function () {
@@ -20,6 +20,8 @@ const CONFIG = {
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (n) => `$${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const IMG = 'assets/img/ilustraciones/';
+  // Una ruta con "/" se usa tal cual (fotos de marca); si no, se busca en ilustraciones
+  const src = (f) => (String(f).includes('/') ? f : IMG + f);
 
   /* ---------- Promociones del mes (assets/js/promociones.js) ---------- */
   const P = window.PROMOCIONES;
@@ -43,7 +45,7 @@ const CONFIG = {
             <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> ${esc(b.boton || 'Cotizar')}
           </a>
         </div>
-        <div class="slide__art"><img src="${IMG}${esc(b.imagen)}" alt="${esc(b.alt || b.titulo)}" width="380" height="285" ${i ? 'loading="lazy"' : ''}></div>
+        <div class="slide__art"><img src="${esc(src(b.imagen))}" alt="${esc(b.alt || b.titulo)}" width="380" height="285" ${i ? 'loading="lazy"' : ''}></div>
       </article>`).join('');
     dots.innerHTML = banners.map((_, i) =>
       `<button type="button" aria-label="Ver promoción ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('');
@@ -88,12 +90,12 @@ const CONFIG = {
       const label = o.marca && o.marca !== 'Materiales' ? `${o.nombre} (${o.marca})` : o.nombre;
       const price = o.precio != null
         ? `<span class="offer__now">${money(o.precio)}</span>${o.precioAntes != null ? `<span class="offer__was">${money(o.precioAntes)}</span>` : ''}`
-        : '<span class="offer__ask">Precio especial · consúltenos</span>';
+        : '<span class="offer__ask">Precio especial · consúltanos</span>';
       const sold = o.stock === 'agotado';
       return `
         <article class="offer">
           ${o.etiqueta ? `<span class="offer__badge">${esc(o.etiqueta)}</span>` : ''}
-          <div class="offer__img"><img src="${IMG}${esc(o.imagen)}" alt="${esc(o.alt || o.nombre)}" width="240" height="180" loading="lazy"></div>
+          <div class="offer__img"><img src="${esc(src(o.imagen))}" alt="${esc(o.alt || o.nombre)}" width="240" height="180" loading="lazy"></div>
           <span class="offer__brand">${esc(o.marca)}</span>
           <h3>${esc(o.nombre)}</h3>
           <p class="offer__desc">${esc(o.descripcion)}</p>
@@ -103,7 +105,14 @@ const CONFIG = {
             ${sold ? 'Agotado' : '+ Agregar a cotización'}
           </button>
         </article>`;
-    }).join('');
+    }).join('') + `
+      <article class="offer offer--ask-card">
+        <h3>¿No encuentras lo que buscas?</h3>
+        <p>Cuéntanos qué espacio quieres enfriar y te ayudamos a encontrar la solución ideal.</p>
+        <a class="btn js-wa" data-msg="Hola Mr. Pronto, no encontré lo que busco en las promociones. Quiero enfriar:" href="#contacto">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg> Escríbenos
+        </a>
+      </article>`;
   }
 
   /* Enlaces de WhatsApp (data-msg) */
@@ -164,7 +173,7 @@ const CONFIG = {
     if (found) found.qty += 1; else items.push({ name, qty: 1 });
     save(); render();
     cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump');
-    toast(`✓ ${name} agregado a su cotización`);
+    toast(`✓ ${name} agregado a tu cotización`);
   };
 
   document.addEventListener('click', (e) => {
@@ -288,7 +297,7 @@ const CONFIG = {
     const noteEl = document.getElementById('btu-note');
     if (!area) {
       valueEl.textContent = '—';
-      noteEl.textContent = 'Ingrese el área en m²';
+      noteEl.textContent = 'Ingresa el área en m²';
       return;
     }
     const fit = SIZES.find((s) => s >= btu);
@@ -299,7 +308,7 @@ const CONFIG = {
     } else {
       recommended = btu;
       valueEl.textContent = `${fmt(btu)} BTU`;
-      noteEl.textContent = 'Proyecto grande: le recomendamos VRF, Rooftop o Chiller';
+      noteEl.textContent = 'Proyecto grande: te recomendamos VRF, Rooftop o Chiller';
     }
   }
   f.addEventListener('input', calcBtu);
